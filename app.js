@@ -38,7 +38,12 @@
       .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => hold(t, true))
       .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => hold(t, false))
       .replace(/(^|[^\\])\$([^$\n]+?)\$/g, (_, pre, t) => pre + hold(t, false));
-    const html = marked.parse(s).replace(/(<img[^>]*?\ssrc=")figures\//g, "$1/figures/").replace(/MATHPH(\d+)X/g, (_, i) => {
+    const html = marked.parse(s).replace(/<img([^>]*?)\ssrc="(?:\/)?(figures\/[^"]+)"([^>]*)>/g, (_, a, src, b) => {
+      const rest = (a + b).replace(/\s*\/$/, "");
+      const dim = state.figsizes && state.figsizes[src];
+      return `<img src="/${src}"${/\salt="[^"]+"/.test(rest) ? "" : ' alt="Figure"'}${rest.replace(/\salt=""/, "")}` +
+        `${dim ? ` width="${dim[0]}" height="${dim[1]}"` : ""} loading="lazy" decoding="async">`;
+    }).replace(/MATHPH(\d+)X/g, (_, i) => {
       const [tex, display] = maths[+i];
       try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: "ignore" }); }
       catch (e) { return "<code>" + esc(tex) + "</code>"; }
@@ -67,6 +72,7 @@
   const normalize = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\\/g, " ");
   async function loadAll() {
     state.index = await getJSON("data/index.json");
+    state.figsizes = await getJSON("data/figsizes.json").catch(() => ({}));
     await Promise.all(state.index.tomes.map(async (t) => {
       try { state.tomes[t.id] = await getTome(t.id); }
       catch (e) { state.tomes[t.id] = { ...t, chapitres: [] }; }
@@ -184,7 +190,7 @@
         <h3>${esc(p.titre)}</h3><div class="muted small">${countLevels(p.items) || "&nbsp;"}</div>
         <div class="progress"><span style="width:${pct(p.items)}%"></span></div></a>`).join("");
     const cours = ch.cours.map((c) => md(c.contenu)).join("<hr>");
-    app.innerHTML = crumbs(["Chapitres", "/chapitres"], [tome.titre]) + `
+    app.innerHTML = crumbs(["Accueil", "/"], ["Chapitres", "/chapitres"], [ch.titre]) + `
       <h1>${esc(ch.titre)}</h1>
       ${ch.description ? `<div class="page-lead math-text">${md(ch.description)}</div>` : ""}
       <p class="muted small">${nEx(ch.exercices.length)} sur « ${esc(ch.titre)} » pour le 2ème Bac Sciences Maths (2 Bac SM)</p>
@@ -194,10 +200,30 @@
       <h2>Tous les exercices du chapitre</h2>
       ${ch.parties.map((p) => `${ch.parties.length > 1 ? `<h3><a href="${p._url}">${esc(p.titre)}</a></h3>` : ""}
         <div class="rows">${p.items.map((e) => exRow(e)).join("")}</div>`).join("")}
+      ${chapterLinks(ch)}
       ${adSlot("chapter")}`;
   }
 
-  const LEVEL_FILTERS = [["tous", "Tous"], ["facile", "Facile"], ["moyen", "Moyen"], ["difficile", "Difficile"], ["revoir", "À revoir"]];
+  /* Maillage interne : chapitre précédent / suivant et chapitres du même tome. */
+  function chapterLinks(ch) {
+    const L = state.chapList, i = L.indexOf(ch), prev = L[i - 1], next = L[i + 1];
+    const related = L.filter((c) => c !== ch && c._tome === ch._tome && c !== prev && c !== next).slice(0, 4);
+    return `<div class="pager">
+        <span>${prev ? `<a href="${prev._url}">← ${esc(prev.titre)}</a>` : ""}</span>
+        <span>${next ? `<a href="${next._url}">${esc(next.titre)} →</a>` : ""}</span>
+      </div>
+      ${related.length ? `<h2>Chapitres liés</h2><div class="rows">${related.map((c) =>
+        `<a class="row-ex" href="${c._url}"><span class="row-title">${esc(c.titre)}</span><span class="muted small">${nEx(c.exercices.length)}</span></a>`).join("")}</div>` : ""}`;
+  }
+  function partLinks(ch, part) {
+    const i = ch.parties.indexOf(part), prev = ch.parties[i - 1], next = ch.parties[i + 1];
+    return `<div class="pager">
+        <span>${prev ? `<a href="${prev._url}">← ${esc(prev.titre)}</a>` : `<a href="${ch._url}">← ${esc(ch.titre)}</a>`}</span>
+        <span>${next ? `<a href="${next._url}">${esc(next.titre)} →</a>` : ""}</span>
+      </div>`;
+  }
+
+  const LEVEL_FILTERS =[["tous", "Tous"], ["facile", "Facile"], ["moyen", "Moyen"], ["difficile", "Difficile"], ["revoir", "À revoir"]];
   function exRow(ex, showWhere) {
     const where = showWhere ? ` <span class="muted small">— ${esc(findChapter(ex._tome, ex._chap).titre)}</span>` : "";
     return `<a class="row-ex" href="${exUrl(ex)}"><span class="code">${esc(ex.code)}</span>
@@ -211,12 +237,13 @@
     if (!part) return viewNotFound();
     const f = state.level;
     const list = part.items.filter((e) => f === "tous" || (f === "revoir" ? statusOf(e.id) === "revoir" : e.difficulte === f));
-    app.innerHTML = crumbs(["Chapitres", "/chapitres"], [tome.titre], [ch.titre, ch._url]) + `
+    app.innerHTML = crumbs(["Accueil", "/"], ["Chapitres", "/chapitres"], [ch.titre, ch._url], [part.titre]) + `
       <h1>${esc(part.titre)}</h1>
       <p class="muted small">${nEx(part.items.length)} · ${esc(ch.titre)} · 2ème Bac Sciences Maths (2 Bac SM)</p>
       <div class="filters" role="group" aria-label="Filtrer par niveau"><span class="muted small">Niveau :</span>
         ${LEVEL_FILTERS.map(([k, l]) => `<button class="chip ${f === k ? "on" : ""}" data-level="${k}">${l}</button>`).join("")}</div>
-      <div class="rows">${list.map((e) => exRow(e)).join("") || `<div class="card empty muted">Aucun exercice pour ce filtre.</div>`}</div>`;
+      <div class="rows">${list.map((e) => exRow(e)).join("") || `<div class="card empty muted">Aucun exercice pour ce filtre.</div>`}</div>
+      ${partLinks(ch, part)}`;
     app.querySelectorAll("[data-level]").forEach((b) => b.addEventListener("click", () => { state.level = b.dataset.level; viewPart(tomeId, chapId, partId); }));
   }
 
@@ -255,7 +282,7 @@
     const teaser = (ex.corrige || ex._solPending)
       ? `<div class="card sol-teaser"><p class="label">Corrigé détaillé disponible ci-dessous</p><p>${methodSummary(ex, ch, part)}</p></div>` : "";
 
-    app.innerHTML = crumbs(["Chapitres", "/chapitres"], [ch.titre, ch._url], [part.titre, part._url]) + `
+    app.innerHTML = crumbs(["Accueil", "/"], ["Chapitres", "/chapitres"], [ch.titre, ch._url], ...(ch.parties.length > 1 ? [[part.titre, part._url]] : []), [`Exercice ${ex.code}`]) + `
       <div class="ex-head"><h1>Exercice ${esc(ex.code)} · ${mdInline(exTitle(ex))}</h1>${lvlBadge(ex.difficulte)}</div>
       <div class="ex-meta">${esc(tome.titre)} · ${esc(ch.titre)} · Exercice corrigé 2ème Bac Sciences Maths</div>
       <div class="card"><p class="label">Énoncé</p><div class="math-text">${md(ex.enonce)}</div></div>
@@ -431,7 +458,17 @@
     const tail = ` – ${short} | ${BRAND}`;
     return cut(label, 60 - tail.length) + tail;
   }
-  const FILLERS = [" Énoncés, indices et corrigés rédigés pas à pas.", " Gratuit et en français.", " Idéal pour préparer le bac."];
+  /* Titres courts des chapitres, utilisés seulement dans <title> (limite de 60 caractères). */
+  const SHORT_TITLE = {
+    "Limites et continuité": "Limites et continuité", "Fonction réciproque": "Fonction réciproque",
+    "Fonction racine n-ième et puissances rationnelles": "Racine n-ième", "Fonction arc tangente": "Arc tangente",
+    "Limite d'une suite numérique": "Suites numériques", "La dérivation": "Dérivation",
+    "Théorème des accroissements finis et applications": "Accroissements finis", "Fonctions primitives": "Primitives",
+    "Étude des fonctions numériques": "Étude de fonctions", "Fonctions logarithmes": "Logarithmes",
+    "Fonctions exponentielles": "Exponentielles",
+  };
+  const shortTitle = (t) => SHORT_TITLE[t] || t;
+  const FILLERS =[" Énoncés, indices et corrigés rédigés pas à pas.", " Gratuit et en français.", " Idéal pour préparer le bac."];
   function fitDesc(s) {
     s = s.replace(/\s+/g, " ").trim();
     for (const f of FILLERS) if (s.length < 150) s += f;
@@ -455,13 +492,13 @@
       desc = `Tous les chapitres du programme de 2ème Bac Sciences Maths (2 Bac SM) : ${state.chapList.map((c) => c.titre).join(", ")}.`;
     } else if (m.name === "chapter") {
       const ch = m.ch; chCrumbs(ch);
-      title = fitTitle(ch.titre, "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
+      title = fitTitle(shortTitle(ch.titre), "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
       desc = `${ch.titre} : ${nEx(ch.exercices.length)} pour le 2ème Bac Sciences Maths (2 Bac SM), classés par sous-partie et par niveau, avec indices et corrigés détaillés.`;
       res = { name: `Exercices corrigés – ${ch.titre}`, type: "Chapitre d'exercices corrigés", about: ch.titre };
     } else if (m.name === "part") {
       const { ch, part } = m; chCrumbs(ch); crumb.push([part.titre, part._url]);
       const num = ((part.items[0] && part.items[0].code) || "").split(".").slice(0, 2).join(".");
-      const label = ch.parties.length > 1 ? `${num ? num + " " : ""}${part.titre}` : `${ch.titre} (liste)`;
+      const label = ch.parties.length > 1 ? `${num ? num + " " : ""}${part.titre}` : `${shortTitle(ch.titre)} (liste)`;
       title = fitTitle(label, "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
       desc = `${ch.titre}, ${ch.parties.length > 1 ? `partie « ${part.titre} »` : "liste complète"} : ${nEx(part.items.length)} du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau.`;
       res = { name: `${part.titre} – ${ch.titre}`, type: "Série d'exercices corrigés", about: ch.titre };
@@ -470,7 +507,7 @@
       const part = ch.parties.find((p) => p.id === ex.partie) || ch.parties[0];
       if (ch.parties.length > 1) crumb.push([part.titre, part._url]);
       crumb.push([`Exercice ${ex.code}`, ex._url]);
-      title = fitTitle(ch.titre, `Exercice ${ex.code} corrigé 2 Bac SM`, `Exercice ${ex.code} 2 Bac SM`);
+      title = fitTitle(shortTitle(ch.titre), `Exercice ${ex.code} corrigé 2 Bac SM`, `Exercice ${ex.code} 2 Bac SM`);
       desc = `Exercice ${ex.code} corrigé${ex.difficulte ? ` (${ex.difficulte})` : ""}, ${ch.titre}, 2ème Bac Sciences Maths (2 Bac SM) : ${plain(exTitle(ex))}.`;
       type = "article";
       res = { name: `Exercice ${ex.code} – ${plain(exTitle(ex))}`, type: "Exercice corrigé", about: ch.titre, level: ex.difficulte };
@@ -590,7 +627,7 @@
   /* Prérendu (pipeline/prerender.js) : expose le rendu sans brancher les événements. */
   if (window.BM_SSR) {
     window.BM_SSR.api = {
-      load(index, tomes) { state.index = index; state.tomes = tomes; prepare(); },
+      load(index, tomes, figsizes) { state.index = index; state.tomes = tomes; state.figsizes = figsizes || {}; prepare(); },
       paths() {
         const out = ["/", "/chapitres", "/livres-pdf", "/confidentialite"];
         for (const ch of state.chapList) {
