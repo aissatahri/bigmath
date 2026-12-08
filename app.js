@@ -113,6 +113,28 @@
         }
       }
     }
+    seoTitles();
+  }
+  /* <title> des exercices : « [Titre de l'exercice] – Exercice corrigé 2 Bac SM » (≤ 60, suffixe conservé).
+     Si deux exercices obtiennent le même titre, on ajoute leur numéro, puis le chapitre. */
+  function seoTitles() {
+    const SUF = " – Exercice corrigé 2 Bac SM";
+    const all = state.chapList.flatMap((ch) => ch.exercices.map((ex) => [ch, ex]));
+    const make = (ch, ex, level) => {
+      const extra = level === 0 ? "" : level === 1 ? ` (${ex.code})` : ` (${shortTitle(ch.titre)} ${ex.code})`;
+      return cut(plain(exTitle(ex)), 60 - SUF.length - extra.length) + extra + SUF;
+    };
+    let level = new Map(all.map(([, ex]) => [ex, 0]));
+    for (let pass = 0; pass < 3; pass++) {
+      const seen = new Map();
+      for (const [ch, ex] of all) {
+        ex._seoTitle = make(ch, ex, level.get(ex));
+        (seen.get(ex._seoTitle) || seen.set(ex._seoTitle, []).get(ex._seoTitle)).push(ex);
+      }
+      let dup = false;
+      for (const list of seen.values()) if (list.length > 1) { dup = true; list.forEach((ex) => level.set(ex, Math.min(2, level.get(ex) + 1))); }
+      if (!dup) break;
+    }
   }
   const allExercises = () => Object.values(state.tomes).flatMap((t) => t.flat);
   const findChapter = (tome, cid) => state.tomes[tome] && state.tomes[tome].chapitres.find((c) => c.id === cid);
@@ -169,6 +191,7 @@
       </section>
       <h2>Chapitres</h2>
       <div class="grid">${chapters.slice(0, 6).map(([t, c]) => chapterCard(t, c)).join("")}${pending.slice(0, Math.max(0, 6 - chapters.length)).map(pendingCard).join("")}</div>
+      ${chapters.length > 6 ? `<p class="muted small">Aussi : ${chapters.slice(6).map(([, c]) => `<a href="${c._url}">${esc(c.titre)}</a>`).join(" · ")}</p>` : ""}
       <p style="margin-top:18px"><a href="/chapitres">Tous les chapitres →</a></p>
       ${pdfTeaser()}${adSlot("home")}`;
   }
@@ -285,11 +308,11 @@
     app.innerHTML = crumbs(["Accueil", "/"], ["Chapitres", "/chapitres"], [ch.titre, ch._url], ...(ch.parties.length > 1 ? [[part.titre, part._url]] : []), [`Exercice ${ex.code}`]) + `
       <div class="ex-head"><h1>Exercice ${esc(ex.code)} · ${mdInline(exTitle(ex))}</h1>${lvlBadge(ex.difficulte)}</div>
       <div class="ex-meta">${esc(tome.titre)} · ${esc(ch.titre)} · Exercice corrigé 2ème Bac Sciences Maths</div>
-      <div class="card"><p class="label">Énoncé</p><div class="math-text">${md(ex.enonce)}</div></div>
+      <div class="card"><h2 class="label">Énoncé</h2><div class="math-text">${md(ex.enonce)}</div></div>
       ${teaser}
-      ${ex.rappels.length ? `<details class="box rappels"><summary>📌 Rappels de cours (${ex.rappels.length})</summary>
+      ${ex.rappels.length ? `<details class="box rappels"><summary><h2 class="sum-h">📌 Rappels de cours (${ex.rappels.length})</h2></summary>
         <div class="box-body"><ul class="math-text">${ex.rappels.map((r) => `<li>${mdInline(r)}</li>`).join("")}</ul></div></details>` : ""}
-      ${ex.indice ? `<details class="box hint" ${state.hint[ex.id] ? "open" : ""} id="hintBox"><summary>💡 Indice</summary>
+      ${ex.indice ? `<details class="box hint" ${state.hint[ex.id] ? "open" : ""} id="hintBox"><summary><h2 class="sum-h">💡 Indice</h2></summary>
         <div class="box-body math-text">${md(ex.indice)}</div></details>` : ""}
       ${solution}
       <div class="actions">
@@ -507,7 +530,7 @@
       const part = ch.parties.find((p) => p.id === ex.partie) || ch.parties[0];
       if (ch.parties.length > 1) crumb.push([part.titre, part._url]);
       crumb.push([`Exercice ${ex.code}`, ex._url]);
-      title = fitTitle(shortTitle(ch.titre), `Exercice ${ex.code} corrigé 2 Bac SM`, `Exercice ${ex.code} 2 Bac SM`);
+      title = ex._seoTitle;
       desc = `Exercice ${ex.code} corrigé${ex.difficulte ? ` (${ex.difficulte})` : ""}, ${ch.titre}, 2ème Bac Sciences Maths (2 Bac SM) : ${plain(exTitle(ex))}.`;
       type = "article";
       res = { name: `Exercice ${ex.code} – ${plain(exTitle(ex))}`, type: "Exercice corrigé", about: ch.titre, level: ex.difficulte };
@@ -528,8 +551,10 @@
     }
     desc = fitDesc(desc);
     const canonical = m.name === "notfound" ? "" : SITE + (m.name === "search" ? "/recherche" : path === "/" ? "/" : path);
-    if (crumb.length > 1) ld.push({ "@type": "BreadcrumbList", itemListElement: crumb.map(([name, href], i) =>
-      ({ "@type": "ListItem", position: i + 1, name: plain(name), item: SITE + href })) });
+    if (m.name === "search") crumb.push(["Recherche", "/recherche"]);
+    if (m.name === "notfound") crumb.push(["Page introuvable", null]);
+    ld.push({ "@type": "BreadcrumbList", itemListElement: crumb.map(([name, href], i) =>
+      ({ "@type": "ListItem", position: i + 1, name: plain(name), ...(href ? { item: SITE + href } : {}) })) });
     if (res) ld.push({ "@type": "LearningResource", name: res.name, description: desc, url: canonical, inLanguage: "fr",
       learningResourceType: res.type, educationalLevel: LEVEL_TXT, isAccessibleForFree: true,
       about: { "@type": "Thing", name: res.about },

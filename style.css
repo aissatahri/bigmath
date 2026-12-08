@@ -136,6 +136,9 @@ details.box > summary {
   cursor: pointer; padding: 16px 20px; font-weight: 700; list-style: none; display: flex; align-items: center; gap: 10px;
 }
 details.box > summary::-webkit-details-marker { display: none; }
+/* Titres de sections (h2 pour la structure) avec l'apparence d'origine */
+.sum-h { font: inherit; margin: 0; letter-spacing: inherit; line-height: inherit; color: inherit; }
+h2.label { line-height: inherit; }
 details.box > summary::before { content: "▶"; font-size: .72rem; transition: transform .15s; }
 details.box[open] > summary::before { transform: rotate(90deg); }
 details.box > .box-body { padding: 0 20px 18px; }
