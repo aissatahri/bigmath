@@ -46,7 +46,7 @@ window.BIGMATH_CONFIG = {
   /* Google AdSense : identifiant éditeur (ca-pub-XXXXXXXXXXXXXXXX) et identifiants des blocs d'annonces.
      Laisser vide pour ne pas afficher de publicité. */
   adsense: {
-    client: "",
+    client: "ca-pub-6047621499253528",
     slots: { home: "", chapter: "", exercise: "" },
   },
 };
