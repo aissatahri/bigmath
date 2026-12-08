@@ -187,7 +187,7 @@
     app.innerHTML = crumbs(["Chapitres", "/chapitres"], [tome.titre]) + `
       <h1>${esc(ch.titre)}</h1>
       ${ch.description ? `<div class="page-lead math-text">${md(ch.description)}</div>` : ""}
-      <p class="muted small">${ch.exercices.length} exercice${ch.exercices.length > 1 ? "s" : ""} corrigé${ch.exercices.length > 1 ? "s" : ""} dans ce chapitre</p>
+      <p class="muted small">${nEx(ch.exercices.length)} sur « ${esc(ch.titre)} » pour le 2ème Bac Sciences Maths (2 Bac SM)</p>
       ${ch.resume_cours ? `<details class="box resume"><summary>📘 Résumé de cours</summary><div class="box-body math-text">${md(ch.resume_cours)}</div></details>` : ""}
       ${cours ? `<details class="box"><summary>📄 Notes de cours</summary><div class="box-body math-text">${cours}</div></details>` : ""}
       <h2>Sous-parties</h2><div class="grid">${parts}</div>
@@ -213,6 +213,7 @@
     const list = part.items.filter((e) => f === "tous" || (f === "revoir" ? statusOf(e.id) === "revoir" : e.difficulte === f));
     app.innerHTML = crumbs(["Chapitres", "/chapitres"], [tome.titre], [ch.titre, ch._url]) + `
       <h1>${esc(part.titre)}</h1>
+      <p class="muted small">${nEx(part.items.length)} · ${esc(ch.titre)} · 2ème Bac Sciences Maths (2 Bac SM)</p>
       <div class="filters" role="group" aria-label="Filtrer par niveau"><span class="muted small">Niveau :</span>
         ${LEVEL_FILTERS.map(([k, l]) => `<button class="chip ${f === k ? "on" : ""}" data-level="${k}">${l}</button>`).join("")}</div>
       <div class="rows">${list.map((e) => exRow(e)).join("") || `<div class="card empty muted">Aucun exercice pour ce filtre.</div>`}</div>`;
@@ -256,7 +257,7 @@
 
     app.innerHTML = crumbs(["Chapitres", "/chapitres"], [ch.titre, ch._url], [part.titre, part._url]) + `
       <div class="ex-head"><h1>Exercice ${esc(ex.code)} · ${mdInline(exTitle(ex))}</h1>${lvlBadge(ex.difficulte)}</div>
-      <div class="ex-meta">${esc(tome.titre)} · ${esc(ch.titre)}</div>
+      <div class="ex-meta">${esc(tome.titre)} · ${esc(ch.titre)} · Exercice corrigé 2ème Bac Sciences Maths</div>
       <div class="card"><p class="label">Énoncé</p><div class="math-text">${md(ex.enonce)}</div></div>
       ${teaser}
       ${ex.rappels.length ? `<details class="box rappels"><summary>📌 Rappels de cours (${ex.rappels.length})</summary>
@@ -409,6 +410,113 @@
     app.innerHTML = `<div class="card empty"><h1 style="margin-top:0">Page introuvable</h1><p><a href="/">Retour à l'accueil</a></p></div>`;
   }
 
+  /* ---------------- balises SEO (communes au prérendu et à la navigation) ---------------- */
+  const SITE = "https://bigmathfr.com", BRAND = "BigMath";
+  const LEVEL_TXT = "2ème Bac Sciences Mathématiques";
+  const plain = (s) => String(s || "").replace(/\$+([^$]*)\$+/g, "$1").replace(/\\(?:dfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, "$1/$2")
+    .replace(/\\[a-zA-Z]+\s?/g, "").replace(/[{}*_]/g, "").replace(/\s+/g, " ").trim();
+  function cut(s, max) {
+    if (s.length <= max) return s;
+    const t = s.slice(0, max - 1), i = t.lastIndexOf(" ");
+    return (i > 0 ? t.slice(0, i) : t).replace(/[\s,;:–-]+$/, "") + "…";
+  }
+  /* Titre ≤ 60 : « X – Exercices corrigés 2 Bac SM | BigMath », puis « Exercices », puis X raccourci. */
+  function fitTitle(label, long, short) {
+    for (const end of [long, short]) { const s = `${label} – ${end} | ${BRAND}`; if (s.length <= 60) return s; }
+    const tail = ` – ${short} | ${BRAND}`;
+    return cut(label, 60 - tail.length) + tail;
+  }
+  const FILLERS = [" Énoncés, indices et corrigés rédigés pas à pas.", " Gratuit et en français.", " Idéal pour préparer le bac."];
+  function fitDesc(s) {
+    s = s.replace(/\s+/g, " ").trim();
+    for (const f of FILLERS) if (s.length < 150) s += f;
+    if (s.length > 160) { const c = cut(s, 160); s = c.length >= 150 ? c : s.slice(0, 159) + "…"; }
+    return s;
+  }
+  const nEx = (n) => `${n} exercice${n > 1 ? "s" : ""} corrigé${n > 1 ? "s" : ""}`;
+  function seo(m, path) {
+    const crumb = [["Accueil", "/"]];
+    let title, desc, ld = [], robots = "", type = "website", res = null;
+    const chCrumbs = (ch) => crumb.push(["Chapitres", "/chapitres"], [ch.titre, ch._url]);
+    if (m.name === "home") {
+      const n = allExercises().length;
+      title = `Exercices corrigés 2 Bac SM – Sciences Maths | ${BRAND}`;
+      desc = `Exercices corrigés de mathématiques pour le 2ème Bac Sciences Maths (2 Bac SM) : ${n} exercices classés par chapitre et par niveau, avec indices et corrigés détaillés.`;
+      ld.push({ "@type": "WebSite", name: "BigMath FR", url: SITE + "/", inLanguage: "fr",
+        description: desc, potentialAction: { "@type": "SearchAction", target: SITE + "/recherche?q={search_term_string}", "query-input": "required name=search_term_string" } });
+    } else if (m.name === "chapters") {
+      crumb.push(["Chapitres", "/chapitres"]);
+      title = fitTitle("Chapitres", "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
+      desc = `Tous les chapitres du programme de 2ème Bac Sciences Maths (2 Bac SM) : ${state.chapList.map((c) => c.titre).join(", ")}.`;
+    } else if (m.name === "chapter") {
+      const ch = m.ch; chCrumbs(ch);
+      title = fitTitle(ch.titre, "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
+      desc = `${ch.titre} : ${nEx(ch.exercices.length)} pour le 2ème Bac Sciences Maths (2 Bac SM), classés par sous-partie et par niveau, avec indices et corrigés détaillés.`;
+      res = { name: `Exercices corrigés – ${ch.titre}`, type: "Chapitre d'exercices corrigés", about: ch.titre };
+    } else if (m.name === "part") {
+      const { ch, part } = m; chCrumbs(ch); crumb.push([part.titre, part._url]);
+      const num = ((part.items[0] && part.items[0].code) || "").split(".").slice(0, 2).join(".");
+      const label = ch.parties.length > 1 ? `${num ? num + " " : ""}${part.titre}` : `${ch.titre} (liste)`;
+      title = fitTitle(label, "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
+      desc = `${ch.titre}, ${ch.parties.length > 1 ? `partie « ${part.titre} »` : "liste complète"} : ${nEx(part.items.length)} du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau.`;
+      res = { name: `${part.titre} – ${ch.titre}`, type: "Série d'exercices corrigés", about: ch.titre };
+    } else if (m.name === "exercise") {
+      const { ch, ex } = m; chCrumbs(ch);
+      const part = ch.parties.find((p) => p.id === ex.partie) || ch.parties[0];
+      if (ch.parties.length > 1) crumb.push([part.titre, part._url]);
+      crumb.push([`Exercice ${ex.code}`, ex._url]);
+      title = fitTitle(ch.titre, `Exercice ${ex.code} corrigé 2 Bac SM`, `Exercice ${ex.code} 2 Bac SM`);
+      desc = `Exercice ${ex.code} corrigé${ex.difficulte ? ` (${ex.difficulte})` : ""}, ${ch.titre}, 2ème Bac Sciences Maths (2 Bac SM) : ${plain(exTitle(ex))}.`;
+      type = "article";
+      res = { name: `Exercice ${ex.code} – ${plain(exTitle(ex))}`, type: "Exercice corrigé", about: ch.titre, level: ex.difficulte };
+    } else if (m.name === "pdf") {
+      crumb.push(["Livres PDF", "/livres-pdf"]);
+      title = fitTitle("Livres PDF", "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
+      desc = "Les livres PDF BigMath : tous les exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM) d'un tome, avec sommaire cliquable, figures et corrigés détaillés.";
+    } else if (m.name === "privacy") {
+      crumb.push(["Confidentialité", "/confidentialite"]);
+      title = `Politique de confidentialité | ${BRAND}`;
+      desc = "Politique de confidentialité de BigMath FR : données enregistrées dans votre navigateur, publicité Google AdSense et commandes de livres PDF d'exercices corrigés.";
+    } else if (m.name === "search") {
+      title = `Recherche d'exercices | ${BRAND}`; robots = "noindex, follow";
+      desc = "Rechercher un exercice corrigé de mathématiques du 2ème Bac Sciences Maths (2 Bac SM) par mot-clé : chapitre, notion ou numéro d'exercice.";
+    } else {
+      title = `Page introuvable | ${BRAND}`; robots = "noindex, follow";
+      desc = "Cette page n'existe pas ou a été déplacée. Retrouvez tous les exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM) dans la liste des chapitres.";
+    }
+    desc = fitDesc(desc);
+    const canonical = m.name === "notfound" ? "" : SITE + (m.name === "search" ? "/recherche" : path === "/" ? "/" : path);
+    if (crumb.length > 1) ld.push({ "@type": "BreadcrumbList", itemListElement: crumb.map(([name, href], i) =>
+      ({ "@type": "ListItem", position: i + 1, name: plain(name), item: SITE + href })) });
+    if (res) ld.push({ "@type": "LearningResource", name: res.name, description: desc, url: canonical, inLanguage: "fr",
+      learningResourceType: res.type, educationalLevel: LEVEL_TXT, isAccessibleForFree: true,
+      about: { "@type": "Thing", name: res.about },
+      provider: { "@type": "Organization", name: "BigMath FR", url: SITE + "/" } });
+    return { title, desc, canonical, robots, type, ld };
+  }
+  const attr = (s) => esc(s);
+  function headHTML(s) {
+    const img = SITE + "/og-image.png";
+    const L = [`<title data-seo>${esc(s.title)}</title>`,
+      `<meta data-seo name="description" content="${attr(s.desc)}">`];
+    if (s.canonical) L.push(`<link data-seo rel="canonical" href="${attr(s.canonical)}">`);
+    if (s.robots) L.push(`<meta data-seo name="robots" content="${s.robots}">`);
+    L.push(`<meta data-seo property="og:type" content="${s.type}">`, `<meta data-seo property="og:site_name" content="BigMath FR">`,
+      `<meta data-seo property="og:locale" content="fr_FR">`, `<meta data-seo property="og:title" content="${attr(s.title)}">`,
+      `<meta data-seo property="og:description" content="${attr(s.desc)}">`,
+      ...(s.canonical ? [`<meta data-seo property="og:url" content="${attr(s.canonical)}">`] : []),
+      `<meta data-seo property="og:image" content="${img}">`, `<meta data-seo property="og:image:width" content="1200">`,
+      `<meta data-seo property="og:image:height" content="630">`, `<meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">`,
+      `<meta data-seo name="twitter:card" content="summary_large_image">`, `<meta data-seo name="twitter:title" content="${attr(s.title)}">`,
+      `<meta data-seo name="twitter:description" content="${attr(s.desc)}">`, `<meta data-seo name="twitter:image" content="${img}">`);
+    if (s.ld.length) L.push(`<script data-seo type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": s.ld }).replace(/</g, "\\u003c")}</script>`);
+    return L.map((l) => "  " + l).join("\n");
+  }
+  function applyHead(m) {
+    document.head.querySelectorAll("[data-seo]").forEach((el) => el.remove());
+    document.head.insertAdjacentHTML("beforeend", headHTML(seo(m, location.pathname)));
+  }
+
   /* ---------------- routage (adresses réelles, History API) ---------------- */
   /* Résout un chemin en vue : { name, ch?, part?, ex?, q? } ; name = "notfound" si inconnu. */
   function match(path, search) {
@@ -460,6 +568,7 @@
   function route() {
     const m = match(location.pathname, location.search);
     render(m);
+    applyHead(m);
     const nav = { chapter: "chapitres", part: "chapitres", exercise: "chapitres", chapters: "chapitres", pdf: "pdf" }[m.name] || "";
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === nav));
     app.focus({ preventScroll: true });
@@ -485,6 +594,9 @@
         return out;
       },
       render(path, search) { const m = match(path, search); render(m); return { m, html: app.innerHTML }; },
+      head(m, path) { return headHTML(seo(m, path)); },
+      seo(m, path) { return seo(m, path); },
+      extraPages() { return [["/recherche", "recherche.html"], ["/__404__", "404.html"]]; },
     };
     return;
   }

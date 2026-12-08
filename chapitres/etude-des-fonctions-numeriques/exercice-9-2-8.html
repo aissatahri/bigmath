@@ -3,9 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BigMath FR — Exercices corrigés</title>
-  <meta name="description" content="Exercices de mathématiques niveau 2ᵉ Bac Sciences Math avec corrigés détaillés, en français.">
-  <link rel="canonical" href="https://bigmathfr.com/">
   <meta name="google-adsense-account" content="ca-pub-6047621499253528">
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/style.css">
@@ -23,6 +20,24 @@
       document.head.appendChild(s);
     })();
   </script>
+  <title data-seo>Étude des fonctions… – Exercice 9.2.8 2 Bac SM | BigMath</title>
+  <meta data-seo name="description" content="Exercice 9.2.8 corrigé (moyen), Étude des fonctions numériques, 2ème Bac Sciences Maths (2 Bac SM) : Fonction par morceaux (x + 1)√(1 − x²) et ∛(x³ − x)…">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/etude-des-fonctions-numeriques/exercice-9-2-8">
+  <meta data-seo property="og:type" content="article">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="Étude des fonctions… – Exercice 9.2.8 2 Bac SM | BigMath">
+  <meta data-seo property="og:description" content="Exercice 9.2.8 corrigé (moyen), Étude des fonctions numériques, 2ème Bac Sciences Maths (2 Bac SM) : Fonction par morceaux (x + 1)√(1 − x²) et ∛(x³ − x)…">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/etude-des-fonctions-numeriques/exercice-9-2-8">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="Étude des fonctions… – Exercice 9.2.8 2 Bac SM | BigMath">
+  <meta data-seo name="twitter:description" content="Exercice 9.2.8 corrigé (moyen), Étude des fonctions numériques, 2ème Bac Sciences Maths (2 Bac SM) : Fonction par morceaux (x + 1)√(1 − x²) et ∛(x³ − x)…">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Étude des fonctions numériques","item":"https://bigmathfr.com/chapitres/etude-des-fonctions-numeriques"},{"@type":"ListItem","position":4,"name":"Fonctions avec racines cubiques et racines n-ièmes","item":"https://bigmathfr.com/chapitres/etude-des-fonctions-numeriques/fonctions-avec-racines-cubiques-et-racines-n-iemes"},{"@type":"ListItem","position":5,"name":"Exercice 9.2.8","item":"https://bigmathfr.com/chapitres/etude-des-fonctions-numeriques/exercice-9-2-8"}]},{"@type":"LearningResource","name":"Exercice 9.2.8 – Fonction par morceaux (x + 1)√(1 − x²) et ∛(x³ − x) : point de rebroussement","description":"Exercice 9.2.8 corrigé (moyen), Étude des fonctions numériques, 2ème Bac Sciences Maths (2 Bac SM) : Fonction par morceaux (x + 1)√(1 − x²) et ∛(x³ − x)…","url":"https://bigmathfr.com/chapitres/etude-des-fonctions-numeriques/exercice-9-2-8","inLanguage":"fr","learningResourceType":"Exercice corrigé","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Étude des fonctions numériques"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
 </head>
 <body>
   <header class="header">
@@ -31,8 +46,8 @@
       <nav class="nav">
         <a href="/chapitres" data-nav="chapitres">Chapitres</a>
         <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
-        <form class="search" id="searchForm" role="search">
-          <input id="searchInput" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
         </form>
         <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
       </nav>
@@ -41,7 +56,7 @@
 
   <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/etude-des-fonctions-numeriques">Étude des fonctions numériques</a><span>›</span><a href="/chapitres/etude-des-fonctions-numeriques/fonctions-avec-racines-cubiques-et-racines-n-iemes">Fonctions avec racines cubiques et racines n-ièmes</a></nav>
       <div class="ex-head"><h1>Exercice 9.2.8 · Fonction par morceaux (x + 1)√(1 − x²) et ∛(x³ − x) : point de rebroussement</h1><span class="lvl lvl-moyen">Moyen</span></div>
-      <div class="ex-meta">Tome 1 · Étude des fonctions numériques</div>
+      <div class="ex-meta">Tome 1 · Étude des fonctions numériques · Exercice corrigé 2ème Bac Sciences Maths</div>
       <div class="card"><p class="label">Énoncé</p><div class="math-text"><p>Soit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> la fonction numérique définie sur <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">R</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">\mathbb{R}_+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8972em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span> par :<br><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>si </mtext><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mroot><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi></mrow><mn>3</mn></mroot></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>si </mtext><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{cases} f(x) = (x + 1)\sqrt{1 - x^2} &amp; \text{si } 0 \leq x \leq 1 \\ f(x) = \sqrt[3]{x^3 - x} &amp; \text{si } x &gt; 1 \end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9134em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8734em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
@@ -135,7 +150,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
   <footer class="footer">
     <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
-      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite</div>
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
   </footer>
 
   <script src="/protect.js"></script>

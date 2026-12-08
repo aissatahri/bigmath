@@ -3,9 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BigMath FR — Exercices corrigés</title>
-  <meta name="description" content="Exercices de mathématiques niveau 2ᵉ Bac Sciences Math avec corrigés détaillés, en français.">
-  <link rel="canonical" href="https://bigmathfr.com/">
   <meta name="google-adsense-account" content="ca-pub-6047621499253528">
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/style.css">
@@ -23,6 +20,24 @@
       document.head.appendChild(s);
     })();
   </script>
+  <title data-seo>Limite d&#39;une suite… – Exercice 5.17.4 2 Bac SM | BigMath</title>
+  <meta data-seo name="description" content="Exercice 5.17.4 corrigé (difficile), Limite d&#39;une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Équation fonctionnelle f(x + t) = f(x)f(t) et…">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-17-4">
+  <meta data-seo property="og:type" content="article">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="Limite d&#39;une suite… – Exercice 5.17.4 2 Bac SM | BigMath">
+  <meta data-seo property="og:description" content="Exercice 5.17.4 corrigé (difficile), Limite d&#39;une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Équation fonctionnelle f(x + t) = f(x)f(t) et…">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-17-4">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="Limite d&#39;une suite… – Exercice 5.17.4 2 Bac SM | BigMath">
+  <meta data-seo name="twitter:description" content="Exercice 5.17.4 corrigé (difficile), Limite d&#39;une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Équation fonctionnelle f(x + t) = f(x)f(t) et…">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Limite d'une suite numérique","item":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique"},{"@type":"ListItem","position":4,"name":"Suites et équations fonctionnelles","item":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/suites-et-equations-fonctionnelles"},{"@type":"ListItem","position":5,"name":"Exercice 5.17.4","item":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-17-4"}]},{"@type":"LearningResource","name":"Exercice 5.17.4 – Équation fonctionnelle f(x + t) = f(x)f(t) et continuité","description":"Exercice 5.17.4 corrigé (difficile), Limite d'une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Équation fonctionnelle f(x + t) = f(x)f(t) et…","url":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-17-4","inLanguage":"fr","learningResourceType":"Exercice corrigé","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Limite d'une suite numérique"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
 </head>
 <body>
   <header class="header">
@@ -31,8 +46,8 @@
       <nav class="nav">
         <a href="/chapitres" data-nav="chapitres">Chapitres</a>
         <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
-        <form class="search" id="searchForm" role="search">
-          <input id="searchInput" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
         </form>
         <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
       </nav>
@@ -41,7 +56,7 @@
 
   <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/limite-d-une-suite-numerique">Limite d&#39;une suite numérique</a><span>›</span><a href="/chapitres/limite-d-une-suite-numerique/suites-et-equations-fonctionnelles">Suites et équations fonctionnelles</a></nav>
       <div class="ex-head"><h1>Exercice 5.17.4 · Équation fonctionnelle f(x + t) = f(x)f(t) et continuité</h1><span class="lvl lvl-difficile">Difficile</span></div>
-      <div class="ex-meta">Tome 1 · Limite d&#39;une suite numérique</div>
+      <div class="ex-meta">Tome 1 · Limite d&#39;une suite numérique · Exercice corrigé 2ème Bac Sciences Maths</div>
       <div class="card"><p class="label">Énoncé</p><div class="math-text"><p>Soit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> une fonction définie sur <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>, non constante, vérifiant les propriétés :</p>
 <ul>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(P_1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> admet en <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> une limite finie non nulle : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∃</mi><mi mathvariant="normal">ℓ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">(\exists \ell \in \mathbb{R}^*)\ \lim\limits_{x \to 0} f(x) = \ell</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">∃</span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4671em;vertical-align:-0.7171em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3829em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight">0</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7171em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span> ;</li>
@@ -78,7 +93,8 @@
 
   <footer class="footer">
     <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
-      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite</div>
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
   </footer>
 
   <script src="/protect.js"></script>

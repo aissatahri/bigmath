@@ -3,9 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BigMath FR — Exercices corrigés</title>
-  <meta name="description" content="Exercices de mathématiques niveau 2ᵉ Bac Sciences Math avec corrigés détaillés, en français.">
-  <link rel="canonical" href="https://bigmathfr.com/">
   <meta name="google-adsense-account" content="ca-pub-6047621499253528">
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/style.css">
@@ -23,6 +20,24 @@
       document.head.appendChild(s);
     })();
   </script>
+  <title data-seo>Limite d&#39;une suite… – Exercice 5.18.71 2 Bac SM | BigMath</title>
+  <meta data-seo name="description" content="Exercice 5.18.71 corrigé (moyen), Limite d&#39;une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Suite uₙ₊₁ = 4uₙ/(1 + √uₙ)². Énoncés, indices et corrigés…">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-18-71">
+  <meta data-seo property="og:type" content="article">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="Limite d&#39;une suite… – Exercice 5.18.71 2 Bac SM | BigMath">
+  <meta data-seo property="og:description" content="Exercice 5.18.71 corrigé (moyen), Limite d&#39;une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Suite uₙ₊₁ = 4uₙ/(1 + √uₙ)². Énoncés, indices et corrigés…">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-18-71">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="Limite d&#39;une suite… – Exercice 5.18.71 2 Bac SM | BigMath">
+  <meta data-seo name="twitter:description" content="Exercice 5.18.71 corrigé (moyen), Limite d&#39;une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Suite uₙ₊₁ = 4uₙ/(1 + √uₙ)². Énoncés, indices et corrigés…">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Limite d'une suite numérique","item":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique"},{"@type":"ListItem","position":4,"name":"Exercices de recherche","item":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercices-de-recherche"},{"@type":"ListItem","position":5,"name":"Exercice 5.18.71","item":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-18-71"}]},{"@type":"LearningResource","name":"Exercice 5.18.71 – Suite uₙ₊₁ = 4uₙ/(1 + √uₙ)²","description":"Exercice 5.18.71 corrigé (moyen), Limite d'une suite numérique, 2ème Bac Sciences Maths (2 Bac SM) : Suite uₙ₊₁ = 4uₙ/(1 + √uₙ)². Énoncés, indices et corrigés…","url":"https://bigmathfr.com/chapitres/limite-d-une-suite-numerique/exercice-5-18-71","inLanguage":"fr","learningResourceType":"Exercice corrigé","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Limite d'une suite numérique"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
 </head>
 <body>
   <header class="header">
@@ -31,8 +46,8 @@
       <nav class="nav">
         <a href="/chapitres" data-nav="chapitres">Chapitres</a>
         <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
-        <form class="search" id="searchForm" role="search">
-          <input id="searchInput" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
         </form>
         <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
       </nav>
@@ -41,7 +56,7 @@
 
   <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/limite-d-une-suite-numerique">Limite d&#39;une suite numérique</a><span>›</span><a href="/chapitres/limite-d-une-suite-numerique/exercices-de-recherche">Exercices de recherche</a></nav>
       <div class="ex-head"><h1>Exercice 5.18.71 · Suite uₙ₊₁ = 4uₙ/(1 + √uₙ)²</h1><span class="lvl lvl-moyen">Moyen</span></div>
-      <div class="ex-meta">Tome 1 · Limite d&#39;une suite numérique</div>
+      <div class="ex-meta">Tome 1 · Limite d&#39;une suite numérique · Exercice corrigé 2ème Bac Sciences Maths</div>
       <div class="card"><p class="label">Énoncé</p><div class="math-text"><p>On considère la suite <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u_n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> définie par : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u_0 = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">N</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>u</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>4</mn><msub><mi>u</mi><mi>n</mi></msub></mrow><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><msqrt><msub><mi>u</mi><mi>n</mi></msub></msqrt><mo fence="true">)</mo></mrow><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">(\forall n \in \mathbb{N})\ u_{n+1} = \dfrac{4u_n}{\left(1 + \sqrt{u_n}\right)^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">∀</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbb">N</span><span class="mclose">)</span><span class="mspace"> </span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.6155em;vertical-align:-1.294em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.054em;"></span><span class="mord"><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7253em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.6853em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
@@ -185,7 +200,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
   <footer class="footer">
     <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
-      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite</div>
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
   </footer>
 
   <script src="/protect.js"></script>
