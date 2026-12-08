@@ -1,7 +1,7 @@
 /* BigMath FR — réglages à compléter avant publication. */
 window.BIGMATH_CONFIG = {
   /* Adresse de contact affichée (confidentialité). Laisser vide pour ne rien afficher. */
-  contact: "",
+  contact: "aissatahri81@gmail.com",
 
   /* Paiement manuel des livres PDF.
      Tant que « whatsapp » et « email » sont vides, les boutons affichent « Bientôt disponible ». */

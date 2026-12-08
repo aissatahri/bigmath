@@ -442,6 +442,30 @@
     }));
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  function viewAbout() {
+    const n = allExercises().length, mail = CFG.contact || "";
+    app.innerHTML = crumbs(["Accueil", "/"], ["À propos"]) + `<h1>À propos de BigMath FR</h1>
+      <div class="card math-text">
+        <p><b>BigMath FR</b> est un site gratuit d'exercices corrigés de mathématiques pour les élèves du
+          <b>2ème Bac Sciences Mathématiques</b> (2 Bac SM) au Maroc, entièrement en français.</p>
+        <h2>Ce que vous trouverez ici</h2>
+        <ul>
+          <li>${n} exercices classés par chapitre, par sous-partie et par niveau (facile, moyen, difficile) ;</li>
+          <li>pour chaque exercice : un énoncé, un indice pour démarrer et un corrigé détaillé, rédigé étape par étape ;</li>
+          <li>des résumés de cours pour revoir l'essentiel de chaque chapitre ;</li>
+          <li>des <a href="/livres-pdf">livres PDF</a> pour travailler hors ligne ou sur papier.</li>
+        </ul>
+        <h2>Notre démarche</h2>
+        <p>Le site est conçu par un professeur de mathématiques du 2ème Bac Sciences Maths. Les corrigés suivent la rédaction
+          attendue à l'examen : chaque étape est justifiée, avec les théorèmes et les méthodes du programme.
+          Le site est financé par la publicité et par la vente des livres PDF, ce qui permet de garder les exercices gratuits.</p>
+        <h2>Contact</h2>
+        <p>${mail ? `Une question, une erreur à signaler ou une suggestion ? Écrivez-nous à <a href="mailto:${esc(mail)}">${esc(mail)}</a>.`
+          : "Une question ou une erreur à signaler ? Utilisez les coordonnées indiquées sur la page des livres PDF."}</p>
+        <p class="muted small">Voir aussi la <a href="/confidentialite">politique de confidentialité</a>.</p>
+      </div>`;
+  }
+
   function viewPrivacy() {
     app.innerHTML = crumbs(["Accueil", "/"], ["Confidentialité"]) + `<h1>Politique de confidentialité</h1>
       <div class="card math-text">${md(`
@@ -538,6 +562,10 @@
       crumb.push(["Livres PDF", "/livres-pdf"]);
       title = fitTitle("Livres PDF", "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
       desc = "Les livres PDF BigMath : tous les exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM) d'un tome, avec sommaire cliquable, figures et corrigés détaillés.";
+    } else if (m.name === "about") {
+      crumb.push(["À propos", "/a-propos"]);
+      title = `À propos – Exercices corrigés 2 Bac SM | ${BRAND}`;
+      desc = "BigMath FR : exercices corrigés de mathématiques gratuits pour le 2ème Bac Sciences Maths (2 Bac SM), conçus par un professeur. Notre démarche et le contact.";
     } else if (m.name === "privacy") {
       crumb.push(["Confidentialité", "/confidentialite"]);
       title = `Politique de confidentialité | ${BRAND}`;
@@ -590,7 +618,7 @@
     const parts = path.split("/").filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch (e) { return p; } });
     if (!parts.length) return { name: "home" };
     if (parts.length === 1) {
-      const name = { chapitres: "chapters", "livres-pdf": "pdf", confidentialite: "privacy", recherche: "search" }[parts[0]];
+      const name = { chapitres: "chapters", "livres-pdf": "pdf", confidentialite: "privacy", "a-propos": "about", recherche: "search" }[parts[0]];
       if (name === "search") return { name, q: new URLSearchParams(search || "").get("q") || "" };
       return { name: name || "notfound" };
     }
@@ -629,6 +657,7 @@
     else if (m.name === "search") viewSearch(m.q);
     else if (m.name === "pdf") viewPdf();
     else if (m.name === "privacy") viewPrivacy();
+    else if (m.name === "about") viewAbout();
     else if (m.name === "home") viewHome();
     else viewNotFound();
   }
@@ -654,7 +683,7 @@
     window.BM_SSR.api = {
       load(index, tomes, figsizes) { state.index = index; state.tomes = tomes; state.figsizes = figsizes || {}; prepare(); },
       paths() {
-        const out = ["/", "/chapitres", "/livres-pdf", "/confidentialite"];
+        const out = ["/", "/chapitres", "/livres-pdf", "/a-propos", "/confidentialite"];
         for (const ch of state.chapList) {
           out.push(ch._url, ...ch.parties.map((p) => p._url), ...ch.exercices.map((e) => e._url));
         }
