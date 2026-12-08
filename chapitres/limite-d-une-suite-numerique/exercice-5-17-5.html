@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BigMath FR — Exercices corrigés</title>
+  <meta name="description" content="Exercices de mathématiques niveau 2ᵉ Bac Sciences Math avec corrigés détaillés, en français.">
+  <link rel="canonical" href="https://bigmathfr.com/">
+  <meta name="google-adsense-account" content="ca-pub-6047621499253528">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { const t = localStorage.getItem("bigmath:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="/config.js"></script>
+  <script>
+    (function () {
+      var a = (window.BIGMATH_CONFIG || {}).adsense || {};
+      if (!a.client) return;
+      var s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
+      document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Big<span>Math</span> <small>FR</small></a>
+      <nav class="nav">
+        <a href="/chapitres" data-nav="chapitres">Chapitres</a>
+        <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
+        <form class="search" id="searchForm" role="search">
+          <input id="searchInput" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        </form>
+        <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/limite-d-une-suite-numerique">Limite d&#39;une suite numérique</a><span>›</span><a href="/chapitres/limite-d-une-suite-numerique/suites-et-equations-fonctionnelles">Suites et équations fonctionnelles</a></nav>
+      <div class="ex-head"><h1>Exercice 5.17.5 · Fonctions continues telles que f(λx) = f(x) − x et f(0) = λ</h1><span class="lvl lvl-moyen">Moyen</span></div>
+      <div class="ex-meta">Tome 1 · Limite d&#39;une suite numérique</div>
+      <div class="card"><p class="label">Énoncé</p><div class="math-text"><p>Soit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mo stretchy="false">]</mo><mn>0</mn><mtext> </mtext><mo separator="true">;</mo><mn>1</mn><mo stretchy="false">[</mo></mrow><annotation encoding="application/x-tex">\lambda \in ]0\,;1[</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mclose">]</span><span class="mord">0</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mopen">[</span></span></span></span>. Déterminer toutes les fonctions <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> continues sur <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span> telles que :<br><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>x</mi><mo>∈</mo><mi mathvariant="double-struck">R</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>λ</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mspace width="2em"/><mtext>et</mtext><mspace width="2em"/><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">(\forall x \in \mathbb{R})\ f(\lambda x) = f(x) - x \qquad \text{et} \qquad f(0) = \lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">∀</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbb">R</span><span class="mclose">)</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">et</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span></p>
+</div></div>
+      <div class="card sol-teaser"><p class="label">Corrigé détaillé disponible ci-dessous</p><p>Le corrigé résout cet exercice de niveau moyen étape par étape, avec les méthodes du chapitre « Limite d&#39;une suite numérique », partie « Suites et équations fonctionnelles ». Chaque résultat est justifié comme on l'attend à l'examen du 2ème Bac Sciences Maths.</p></div>
+      
+      <details class="box hint"  id="hintBox"><summary>💡 Indice</summary>
+        <div class="box-body math-text"><p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msup><mi>λ</mi><mi>k</mi></msup><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><msup><mi>λ</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>λ</mi><mi>k</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">f(\lambda^kx) - f(\lambda^{k+1}x) = \lambda^kx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span></span></span></span><span class="mord mathnormal">x</span></span></span></span> ; sommez de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> à <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> puis faites tendre <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> vers <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">∞</span></span></span></span>.</p>
+</div></details>
+      <details class="box solution" id="solBox" >
+          <summary>✅ Afficher le corrigé</summary>
+          <div class="box-body">
+            <p class="muted">Chargement du corrigé…</p>
+          </div></details>
+      <div class="actions">
+        <button class="btn btn-quiet " data-status="ok">✓ Réussi</button>
+        <button class="btn btn-quiet " data-status="revoir">↻ À revoir</button>
+      </div>
+      <div class="pager">
+        <span><a href="/chapitres/limite-d-une-suite-numerique/exercice-5-17-4">← Équation fonctionnelle f(x + t) = f(x)f(t) et continuité</a></span>
+        <span><a href="/chapitres/limite-d-une-suite-numerique/exercice-5-17-6">Fonction continue telle que f((x² + 6)/5) = f(x) →</a></span>
+      </div>
+      <div class="kbd-hint">Raccourcis : <kbd>←</kbd> <kbd>→</kbd> exercice précédent / suivant · <kbd>I</kbd> indice · <kbd>C</kbd> corrigé</div>
+      </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite</div>
+  </footer>
+
+  <script src="/protect.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

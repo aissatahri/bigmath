@@ -190,7 +190,11 @@
       <p class="muted small">${ch.exercices.length} exercice${ch.exercices.length > 1 ? "s" : ""} corrigé${ch.exercices.length > 1 ? "s" : ""} dans ce chapitre</p>
       ${ch.resume_cours ? `<details class="box resume"><summary>📘 Résumé de cours</summary><div class="box-body math-text">${md(ch.resume_cours)}</div></details>` : ""}
       ${cours ? `<details class="box"><summary>📄 Notes de cours</summary><div class="box-body math-text">${cours}</div></details>` : ""}
-      <h2>Sous-parties</h2><div class="grid">${parts}</div>${adSlot("chapter")}`;
+      <h2>Sous-parties</h2><div class="grid">${parts}</div>
+      <h2>Tous les exercices du chapitre</h2>
+      ${ch.parties.map((p) => `${ch.parties.length > 1 ? `<h3><a href="${p._url}">${esc(p.titre)}</a></h3>` : ""}
+        <div class="rows">${p.items.map((e) => exRow(e)).join("")}</div>`).join("")}
+      ${adSlot("chapter")}`;
   }
 
   const LEVEL_FILTERS = [["tous", "Tous"], ["facile", "Facile"], ["moyen", "Moyen"], ["difficile", "Difficile"], ["revoir", "À revoir"]];
@@ -215,6 +219,18 @@
     app.querySelectorAll("[data-level]").forEach((b) => b.addEventListener("click", () => { state.level = b.dataset.level; viewPart(tomeId, chapId, partId); }));
   }
 
+  /* Résumé de la démarche du corrigé (1 à 2 phrases, sans la solution). */
+  const NIVEAU = { facile: "facile", moyen: "de niveau moyen", difficile: "difficile" };
+  function methodSummary(ex, ch, part) {
+    const qs = new Set((String(ex.enonce).match(/^\s*(?:\*\*)?(\d+)\s*[.)]/gm) || []).map((s) => s.replace(/\D/g, "")));
+    const n = qs.size;
+    const what = n > 1 ? `répond aux ${n} questions de cet exercice` : "résout cet exercice";
+    const lvl = NIVEAU[ex.difficulte] ? ` ${NIVEAU[ex.difficulte]}` : "";
+    const sub = part && ch.parties.length > 1 ? `, partie « ${esc(part.titre)} »` : "";
+    return `Le corrigé ${what}${lvl} étape par étape, avec les méthodes du chapitre « ${esc(ch.titre)} »${sub}. ` +
+      `Chaque résultat est justifié comme on l'attend à l'examen du 2ème Bac Sciences Maths.`;
+  }
+
   function viewExercise(tomeId, chapId, exId) {
     const tome = state.tomes[tomeId], ch = findChapter(tomeId, chapId);
     const ex = ch && ch.exercices.find((e) => e.id === exId);
@@ -224,18 +240,25 @@
     const i = tome.flat.indexOf(ex), prev = tome.flat[i - 1], next = tome.flat[i + 1];
     const s = statusOf(ex.id);
 
-    const solution = !ex.corrige ? ""
+    /* Page prérendue : le corrigé n'est pas dans le HTML, il arrive avec les données chiffrées. */
+    const solBody = ex.corrige
+      ? `<div class="math-text">${md(ex.corrige)}</div>
+            ${ex.remarques.length ? `<div class="remarque"><p class="label">À retenir</p><div class="math-text">${ex.remarques.map(md).join("")}</div></div>` : ""}`
+      : `<p class="muted">Chargement du corrigé…</p>`;
+    const solution = !(ex.corrige || ex._solPending) ? ""
       : `<details class="box solution" id="solBox" ${state.sol[ex.id] ? "open" : ""}>
           <summary>✅ Afficher le corrigé</summary>
           <div class="box-body">
-            <div class="math-text">${md(ex.corrige)}</div>
-            ${ex.remarques.length ? `<div class="remarque"><p class="label">À retenir</p><div class="math-text">${ex.remarques.map(md).join("")}</div></div>` : ""}
+            ${solBody}
           </div></details>`;
+    const teaser = (ex.corrige || ex._solPending)
+      ? `<div class="card sol-teaser"><p class="label">Corrigé détaillé disponible ci-dessous</p><p>${methodSummary(ex, ch, part)}</p></div>` : "";
 
     app.innerHTML = crumbs(["Chapitres", "/chapitres"], [ch.titre, ch._url], [part.titre, part._url]) + `
       <div class="ex-head"><h1>Exercice ${esc(ex.code)} · ${mdInline(exTitle(ex))}</h1>${lvlBadge(ex.difficulte)}</div>
       <div class="ex-meta">${esc(tome.titre)} · ${esc(ch.titre)}</div>
       <div class="card"><p class="label">Énoncé</p><div class="math-text">${md(ex.enonce)}</div></div>
+      ${teaser}
       ${ex.rappels.length ? `<details class="box rappels"><summary>📌 Rappels de cours (${ex.rappels.length})</summary>
         <div class="box-body"><ul class="math-text">${ex.rappels.map((r) => `<li>${mdInline(r)}</li>`).join("")}</ul></div></details>` : ""}
       ${ex.indice ? `<details class="box hint" ${state.hint[ex.id] ? "open" : ""} id="hintBox"><summary>💡 Indice</summary>
@@ -496,7 +519,7 @@
   });
   window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/")) navigate(legacyPath(location.hash), true); });
 
-  const prerendered = !!app.querySelector("[data-prerendered]");
+  const prerendered = app.hasAttribute("data-prerendered");
   loadAll().then(() => {
     if (location.hash.startsWith("#/")) history.replaceState(null, "", legacyPath(location.hash));
     route();
