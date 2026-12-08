@@ -407,7 +407,12 @@
   }
 
   function viewNotFound() {
-    app.innerHTML = `<div class="card empty"><h1 style="margin-top:0">Page introuvable</h1><p><a href="/">Retour à l'accueil</a></p></div>`;
+    app.innerHTML = `<div class="card empty"><h1 style="margin-top:0">Page introuvable</h1>
+      <p>Cette page n'existe pas ou a été déplacée. Les anciennes adresses du site ont changé : retrouvez les exercices corrigés
+        du 2ème Bac Sciences Maths à partir des chapitres ci-dessous ou avec la recherche en haut de page.</p>
+      <p><a class="btn" href="/">Retour à l'accueil</a> <a class="btn btn-ghost" href="/chapitres">Tous les chapitres</a></p></div>
+      <h2>Chapitres</h2><div class="rows">${(state.chapList || []).map((c) =>
+        `<a class="row-ex" href="${c._url}"><span class="row-title">${esc(c.titre)}</span><span class="muted small">${nEx(c.exercices.length)}</span></a>`).join("")}</div>`;
   }
 
   /* ---------------- balises SEO (communes au prérendu et à la navigation) ---------------- */
