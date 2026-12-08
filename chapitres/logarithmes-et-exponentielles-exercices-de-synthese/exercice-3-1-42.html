@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-6047621499253528">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { const t = localStorage.getItem("bigmath:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="/config.js"></script>
+  <script>
+    (function () {
+      var a = (window.BIGMATH_CONFIG || {}).adsense || {};
+      if (!a.client) return;
+      var s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
+      document.head.appendChild(s);
+    })();
+  </script>
+  <title data-seo>Dérivabilité en 0 – Exercice corrigé 2 Bac SM</title>
+  <meta data-seo name="description" content="Exercice 3.1.42 corrigé (moyen), Logarithmes et exponentielles : exercices de synthèse, 2ème Bac Sciences Maths (2 Bac SM) : Dérivabilité en 0. Énoncés…">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/logarithmes-et-exponentielles-exercices-de-synthese/exercice-3-1-42">
+  <meta data-seo property="og:type" content="article">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="Dérivabilité en 0 – Exercice corrigé 2 Bac SM">
+  <meta data-seo property="og:description" content="Exercice 3.1.42 corrigé (moyen), Logarithmes et exponentielles : exercices de synthèse, 2ème Bac Sciences Maths (2 Bac SM) : Dérivabilité en 0. Énoncés…">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/logarithmes-et-exponentielles-exercices-de-synthese/exercice-3-1-42">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="Dérivabilité en 0 – Exercice corrigé 2 Bac SM">
+  <meta data-seo name="twitter:description" content="Exercice 3.1.42 corrigé (moyen), Logarithmes et exponentielles : exercices de synthèse, 2ème Bac Sciences Maths (2 Bac SM) : Dérivabilité en 0. Énoncés…">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Logarithmes et exponentielles : exercices de synthèse","item":"https://bigmathfr.com/chapitres/logarithmes-et-exponentielles-exercices-de-synthese"},{"@type":"ListItem","position":4,"name":"Exercice 3.1.42","item":"https://bigmathfr.com/chapitres/logarithmes-et-exponentielles-exercices-de-synthese/exercice-3-1-42"}]},{"@type":"LearningResource","name":"Exercice 3.1.42 – Dérivabilité en 0","description":"Exercice 3.1.42 corrigé (moyen), Logarithmes et exponentielles : exercices de synthèse, 2ème Bac Sciences Maths (2 Bac SM) : Dérivabilité en 0. Énoncés…","url":"https://bigmathfr.com/chapitres/logarithmes-et-exponentielles-exercices-de-synthese/exercice-3-1-42","inLanguage":"fr","learningResourceType":"Exercice corrigé","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Logarithmes et exponentielles : exercices de synthèse"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Big<span>Math</span> <small>FR</small></a>
+      <nav class="nav">
+        <a href="/chapitres" data-nav="chapitres">Chapitres</a>
+        <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        </form>
+        <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/">Accueil</a><span>›</span><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/logarithmes-et-exponentielles-exercices-de-synthese">Logarithmes et exponentielles : exercices de synthèse</a><span>›</span>Exercice 3.1.42</nav>
+      <div class="ex-head"><h1>Exercice 3.1.42 · Dérivabilité en 0</h1><span class="lvl lvl-moyen">Moyen</span></div>
+      <div class="ex-meta">Tome 2 · Logarithmes et exponentielles : exercices de synthèse · Exercice corrigé 2ème Bac Sciences Maths</div>
+      <div class="card"><h2 class="label">Énoncé</h2><div class="math-text"><p>Étudier la dérivabilité des fonctions <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> et <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> en <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, où :<br><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><msqrt><mrow><mo fence="true">∣</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mn>2</mn><mo fence="true">∣</mo></mrow></msqrt><mspace width="2em"/><mtext>et</mtext><mspace width="2em"/><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∣</mi><mi>x</mi><mi mathvariant="normal">∣</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">∣</mi><mi>x</mi><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>2</mn><mi mathvariant="normal">∣</mi></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(x) = 3x + 2\sqrt{\left|e^{2x} - 3e^x + 2\right|} \qquad\text{et}\qquad g(x) = |x|\,e^{-|x - \ln 2|}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.2561em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9839em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose delimcenter" style="top:0em;">∣</span></span></span></span><span style="top:-2.9439em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2561em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">et</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.188em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">x</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∣</span><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mop mtight"><span class="mtight">l</span><span class="mtight">n</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">2∣</span></span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></p>
+</div></div>
+      <div class="card sol-teaser"><p class="label">Corrigé détaillé disponible ci-dessous</p><p>Le corrigé résout cet exercice de niveau moyen étape par étape, avec les méthodes du chapitre « Logarithmes et exponentielles : exercices de synthèse ». Chaque résultat est justifié comme on l'attend à l'examen du 2ème Bac Sciences Maths.</p></div>
+      
+      <details class="box hint"  id="hintBox"><summary><h2 class="sum-h">💡 Indice</h2></summary>
+        <div class="box-body math-text"><p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mn>2</mn><mo>=</mo><mrow><mo fence="true">(</mo><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow><mrow><mo fence="true">(</mo><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>2</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">e^{2x} - 3e^x + 2 = \left(e^x - 1\right)\left(e^x - 2\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span>.</p>
+</div></details>
+      <details class="box solution" id="solBox" >
+          <summary>✅ Afficher le corrigé</summary>
+          <div class="box-body">
+            <p class="muted">Chargement du corrigé…</p>
+          </div></details>
+      <div class="actions">
+        <button class="btn btn-quiet " data-status="ok">✓ Réussi</button>
+        <button class="btn btn-quiet " data-status="revoir">↻ À revoir</button>
+      </div>
+      <div class="pager">
+        <span><a href="/chapitres/logarithmes-et-exponentielles-exercices-de-synthese/exercice-3-1-41">← Calculer des dérivées</a></span>
+        <span><a href="/chapitres/logarithmes-et-exponentielles-exercices-de-synthese/exercice-3-1-43">Continuité et dérivabilité d&#39;une fonction définie par morceaux →</a></span>
+      </div>
+      <div class="kbd-hint">Raccourcis : <kbd>←</kbd> <kbd>→</kbd> exercice précédent / suivant · <kbd>I</kbd> indice · <kbd>C</kbd> corrigé</div>
+      </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/a-propos">À propos</a> · <a href="/contact">Contact</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
+  </footer>
+
+  <script src="/protect.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

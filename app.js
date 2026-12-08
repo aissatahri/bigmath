@@ -531,6 +531,7 @@
     "Théorème des accroissements finis et applications": "Accroissements finis", "Fonctions primitives": "Primitives",
     "Étude des fonctions numériques": "Étude de fonctions", "Fonctions logarithmes": "Logarithmes",
     "Fonctions exponentielles": "Exponentielles",
+    "Logarithmes et exponentielles : exercices de synthèse": "Synthèse ln et exp",
   };
   const shortTitle = (t) => SHORT_TITLE[t] || t;
   const FILLERS =[" Énoncés, indices et corrigés rédigés pas à pas.", " Gratuit et en français.", " Idéal pour préparer le bac."];
