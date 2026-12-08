@@ -26,14 +26,10 @@
   function show() { document.documentElement.classList.remove("bm-hidden"); }
   veil.addEventListener("click", show);
 
-  function clearClipboard() {
-    try { navigator.clipboard && navigator.clipboard.writeText(""); } catch (e) { /* ignoré */ }
-  }
-
   document.addEventListener("keydown", (e) => {
     const k = (e.key || "").toLowerCase();
     const ctrl = e.ctrlKey || e.metaKey;
-    if (k === "printscreen") { hide(1500); clearClipboard(); e.preventDefault(); return; }
+    if (k === "printscreen") { hide(1500); e.preventDefault(); return; }
     if (e.key === "F12") { e.preventDefault(); return; }
     if (ctrl && e.shiftKey && ["i", "j", "c", "s", "3", "4", "5"].includes(k)) { hide(1500); e.preventDefault(); return; }
     if (e.metaKey && e.shiftKey) { hide(1500); return; } /* captures macOS (Cmd+Shift+3/4/5) */
@@ -41,13 +37,18 @@
     if (ctrl && k === "v" && !isField(e.target)) { e.preventDefault(); }
   }, true);
   document.addEventListener("keyup", (e) => {
-    if ((e.key || "").toLowerCase() === "printscreen") { clearClipboard(); hide(1500); }
+    if ((e.key || "").toLowerCase() === "printscreen") hide(1500);
   }, true);
 
-  /* Fenêtre inactive (outil Capture d'écran, Alt+Tab…) : contenu masqué jusqu'au retour. */
-  window.addEventListener("blur", () => hide(0));
+  /* Fenêtre inactive (outil Capture d'écran, Alt+Tab…) : contenu masqué jusqu'au retour.
+     Exception : le focus passe dans un cadre de la page (publicité) — pas de voile. */
+  window.addEventListener("blur", () => setTimeout(() => {
+    const a = document.activeElement;
+    if (a && a.tagName === "IFRAME") return;
+    hide(0);
+  }, 0));
   window.addEventListener("focus", () => setTimeout(show, 150));
-  document.addEventListener("visibilitychange", () => { if (document.hidden) hide(0); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hide(0); else setTimeout(show, 150); });
 
   /* Impression bloquée. */
   window.addEventListener("beforeprint", () => hide(0));
