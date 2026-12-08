@@ -6,21 +6,21 @@ window.BIGMATH_CONFIG = {
   /* Paiement manuel des livres PDF.
      Tant que « whatsapp » et « email » sont vides, les boutons affichent « Bientôt disponible ». */
   paiement: {
-    whatsapp: "",            // À REMPLIR : numéro au format international sans « + », ex. "212612345678"
-    email: "",               // À REMPLIR (facultatif) : adresse qui reçoit les commandes
+    whatsapp: "212673026064",          // format international
+    email: "aissatahri81@gmail.com",   // adresse qui reçoit les commandes
     delai: "sous 24 heures", // délai d'envoi annoncé
     moyens: [
       {
         nom: "Virement bancaire",
-        details: "Banque : À REMPLIR\nTitulaire : À REMPLIR\nRIB : À REMPLIR",
-        copier: "",          // À REMPLIR : le RIB seul (24 chiffres), copié par le bouton « Copier »
+        details: "Titulaire : TAHRI AISSA\nRIB : 157 570 2111180350290005 25",
+        copier: "157570211118035029000525", // RIB copié par le bouton « Copier »
         copier_label: "le RIB",
       },
       {
         nom: "CashPlus / Wafacash",
-        details: "Bénéficiaire : À REMPLIR\nVille : À REMPLIR\nTéléphone : À REMPLIR",
-        copier: "",
-        copier_label: "",
+        details: "Bénéficiaire : TAHRI AISSA\nTéléphone : 06 73 02 60 64",
+        copier: "0673026064",
+        copier_label: "le numéro",
       },
     ],
   },
