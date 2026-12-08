@@ -212,6 +212,16 @@ kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 
 /* ---------- boutique PDF et publicité ---------- */
 .pdf-teaser { margin-top: 28px; }
 .pdf-card ul { padding-left: 1.2em; margin: 8px 0 14px; }
+.order-card { margin-top: 22px; border: 2px solid var(--accent, #3b4fd8); }
+.order-ref { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 1.1rem; background: var(--surface-2); padding: 2px 8px; border-radius: 6px; }
+.order-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0; }
+.order-form label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; font-weight: 600; }
+.order-form input { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: var(--surface); color: inherit; }
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.pay-method { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.pay-method h4 { margin: 0 0 6px; }
+.pay-method pre { margin: 0 0 8px; white-space: pre-wrap; font: .92rem/1.5 ui-monospace, Consolas, monospace; }
+.order-err { color: #c0392b; font-weight: 600; }
 .ad-slot { margin: 28px 0 8px; min-height: 90px; text-align: center; }
 .ad-label { display: block; font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
 

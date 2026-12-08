@@ -265,9 +265,11 @@
     return `<div class="ad-slot"><span class="ad-label">Publicité</span><ins class="adsbygoogle" style="display:block"
       data-ad-client="${esc(a.client)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
   }
-  function pdfCard(p) {
-    const buy = p.lien
-      ? `<a class="btn" href="${esc(p.lien)}" target="_blank" rel="noopener">Acheter — ${esc(p.prix)}</a>`
+  const PAY = CFG.paiement || {};
+  const payReady = () => !!(PAY.whatsapp || PAY.email) && (PAY.moyens || []).length > 0;
+  function pdfCard(p, i) {
+    const buy = payReady()
+      ? `<button class="btn" data-order="${i}">Commander — ${esc(p.prix)}</button>`
       : `<span class="btn btn-ghost" aria-disabled="true">Bientôt disponible</span>`;
     return `<div class="card pdf-card"><div class="card-top"><span class="tag">${esc(p.tome || "PDF")}</span>
         ${p.prix ? `<span class="tag tag-ok">${esc(p.prix)}</span>` : ""}</div>
@@ -288,8 +290,62 @@
       <p class="page-lead">Le site reste gratuit. Pour travailler hors ligne ou sur papier, chaque tome existe en PDF :
         sommaire cliquable, chapitres et sous-parties, figures, mise en page soignée.</p>
       <div class="grid">${list.map(pdfCard).join("") || `<div class="card empty muted">Bientôt disponible.</div>`}</div>
-      <div class="card muted small" style="margin-top:18px">Paiement sécurisé par notre prestataire de paiement : après l'achat,
-        le lien de téléchargement vous est envoyé immédiatement par e-mail.${CFG.contact ? ` Une question ? <a href="mailto:${esc(CFG.contact)}">${esc(CFG.contact)}</a>` : ""}</div>`;
+      <div id="order"></div>
+      <div class="card muted small" style="margin-top:18px"><b>Comment ça marche ?</b> 1. Choisissez un livre et cliquez sur « Commander ».
+        2. Payez avec l'un des moyens proposés en indiquant votre référence de commande.
+        3. Envoyez-nous la preuve de paiement (photo du reçu) par WhatsApp ou par e-mail.
+        4. Vous recevez votre PDF personnalisé${PAY.delai ? ` ${esc(PAY.delai)}` : " rapidement"}.</div>`;
+    app.querySelectorAll("[data-order]").forEach((b) => b.addEventListener("click", () => showOrder(list[+b.dataset.order])));
+  }
+  function orderRef() {
+    const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint8Array(5));
+    return "BM-" + Array.from(r, (x) => a[x % a.length]).join("");
+  }
+  function showOrder(p) {
+    const box = document.getElementById("order"), ref = orderRef();
+    const moyens = (PAY.moyens || []).map((m, i) => `<div class="pay-method"><h4>${esc(m.nom)}</h4>
+      <pre>${esc(m.details)}</pre>${m.copier ? `<button class="btn btn-quiet small" data-copy="${i}">Copier ${esc(m.copier_label || "")}</button>` : ""}</div>`).join("");
+    box.innerHTML = `<section class="card order-card">
+      <h2 style="margin-top:0">Votre commande</h2>
+      <p><b>${esc(p.titre)}</b> — <b>${esc(p.prix)}</b><br>Référence de commande : <span class="order-ref">${ref}</span>
+        <span class="muted small">(à indiquer comme motif du paiement)</span></p>
+      <div class="order-form">
+        <label>Nom et prénom<input id="oName" type="text" autocomplete="name" placeholder="Ex. Salma Bennani"></label>
+        <label>E-mail (pour recevoir le PDF)<input id="oMail" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+      </div>
+      <h3>1. Payez ${esc(p.prix)} avec l'un de ces moyens</h3>
+      <div class="pay-grid">${moyens}</div>
+      <h3>2. Envoyez la preuve de paiement</h3>
+      <p class="muted small">Le message est déjà rédigé : il suffit de joindre la photo du reçu.</p>
+      <div class="hero-actions">
+        ${PAY.whatsapp ? `<a class="btn" id="oWa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>` : ""}
+        ${PAY.email ? `<a class="btn btn-ghost" id="oEmail">Envoyer par e-mail</a>` : ""}
+      </div>
+      <p class="order-err small" id="oErr" hidden>Indiquez votre nom et un e-mail valide.</p>
+    </section>`;
+    const msg = () => `Bonjour, je souhaite acheter « ${p.titre} » (${p.prix}).\nRéférence : ${ref}\n` +
+      `Nom : ${document.getElementById("oName").value.trim()}\nE-mail : ${document.getElementById("oMail").value.trim()}\n` +
+      `Je joins la preuve de paiement.`;
+    const valid = () => {
+      const ok = document.getElementById("oName").value.trim().length > 2 && /^\S+@\S+\.\S+$/.test(document.getElementById("oMail").value.trim());
+      document.getElementById("oErr").hidden = ok;
+      return ok;
+    };
+    const wa = document.getElementById("oWa"), em = document.getElementById("oEmail");
+    wa?.addEventListener("click", (e) => {
+      if (!valid()) return e.preventDefault();
+      wa.href = `https://wa.me/${String(PAY.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg())}`;
+    });
+    em?.addEventListener("click", (e) => {
+      if (!valid()) return e.preventDefault();
+      em.href = `mailto:${PAY.email}?subject=${encodeURIComponent("Commande " + ref + " — " + p.titre)}&body=${encodeURIComponent(msg())}`;
+    });
+    box.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+      const m = PAY.moyens[+b.dataset.copy];
+      try { await navigator.clipboard.writeText(m.copier); b.textContent = "Copié ✓"; }
+      catch (e) { b.textContent = m.copier; }
+    }));
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function viewPrivacy() {
     app.innerHTML = crumbs(["Accueil", "#/"], ["Confidentialité"]) + `<h1>Politique de confidentialité</h1>
@@ -298,7 +354,7 @@
 
 **Publicité.** Ce site affiche des annonces fournies par Google AdSense. Google et ses partenaires utilisent des cookies pour diffuser des annonces en fonction de vos visites sur ce site et sur d'autres sites. Vous pouvez désactiver la publicité personnalisée dans les [paramètres des annonces Google](https://adssettings.google.com) et en savoir plus sur [l'utilisation des données par Google](https://policies.google.com/technologies/partner-sites).
 
-**Achats.** Les paiements des livres PDF sont traités par notre prestataire de paiement ; nous ne recevons jamais vos coordonnées bancaires.
+**Achats.** Pour une commande de livre PDF, vous nous communiquez votre nom, votre e-mail et la preuve de paiement. Ces informations servent uniquement à vérifier le paiement, à vous envoyer le PDF et à le personnaliser à votre nom. Elles ne sont ni revendues ni transmises à des tiers.
 
 **Contenu.** Les exercices, corrigés et documents de ce site sont protégés : toute reproduction ou diffusion, totale ou partielle, est interdite sans autorisation.${CFG.contact ? `
 
