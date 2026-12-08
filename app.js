@@ -1,0 +1,358 @@
+/* BigMath FR — exercices corrigés de mathématiques. */
+(() => {
+  "use strict";
+
+  const app = document.getElementById("app");
+  const state = { index: null, tomes: {}, level: "tous", hint: {}, sol: {}, zoom: 100 };
+
+  /* ---------------- stockage local (facultatif) ---------------- */
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem("bigmath:" + key); return v === null ? fallback : JSON.parse(v); }
+      catch (e) { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem("bigmath:" + key, JSON.stringify(value)); } catch (e) { /* ignoré */ } },
+  };
+  let progress = store.get("progress", {});
+  const statusOf = (id) => progress[id] || "";
+  function setStatus(id, s) {
+    if (progress[id] === s) delete progress[id]; else progress[id] = s;
+    store.set("progress", progress);
+  }
+
+  /* ---------------- rendu Markdown + LaTeX ---------------- */
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  marked.use({
+    gfm: true,
+    breaks: true,
+    renderer: { html(arg) { return esc(typeof arg === "string" ? arg : (arg && arg.text) || ""); } },
+  });
+  const mdCache = new Map();
+  function md(src) {
+    src = src || "";
+    if (mdCache.has(src)) return mdCache.get(src);
+    const maths = [];
+    const hold = (tex, display) => { maths.push([tex, display]); return "MATHPH" + (maths.length - 1) + "X"; };
+    const s = src
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => hold(t, true))
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => hold(t, true))
+      .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => hold(t, false))
+      .replace(/(^|[^\\])\$([^$\n]+?)\$/g, (_, pre, t) => pre + hold(t, false));
+    const html = marked.parse(s).replace(/MATHPH(\d+)X/g, (_, i) => {
+      const [tex, display] = maths[+i];
+      try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: "ignore" }); }
+      catch (e) { return "<code>" + esc(tex) + "</code>"; }
+    });
+    mdCache.set(src, html);
+    return html;
+  }
+  const mdInline = (s) => md(s).replace(/^<p>|<\/p>\s*$/g, "");
+
+  /* ---------------- données ---------------- */
+  async function getJSON(url) {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) throw new Error(url + " : " + r.status);
+    return r.json();
+  }
+  const KEY_SEED = "BigMathFR::2bac-sm::v1";
+  async function getTome(id) {
+    const r = await fetch("data/" + id + ".bin", { cache: "no-cache" });
+    if (!r.ok) return getJSON("data/" + id + ".json");
+    const enc = new Uint8Array(await r.arrayBuffer());
+    const key = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(KEY_SEED)));
+    for (let i = 0; i < enc.length; i++) enc[i] ^= key[i % 32] ^ ((i * 131 + (i >> 8)) & 255);
+    const stream = new Blob([enc]).stream().pipeThrough(new DecompressionStream("deflate"));
+    return JSON.parse(await new Response(stream).text());
+  }
+  const normalize = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\\/g, " ");
+  async function loadAll() {
+    state.index = await getJSON("data/index.json");
+    await Promise.all(state.index.tomes.map(async (t) => {
+      try { state.tomes[t.id] = await getTome(t.id); }
+      catch (e) { state.tomes[t.id] = { ...t, chapitres: [] }; }
+    }));
+    for (const tome of Object.values(state.tomes)) {
+      tome.flat = [];
+      for (const ch of tome.chapitres) {
+        ch.parties = ch.parties && ch.parties.length ? ch.parties
+          : [{ id: "p1", titre: "Exercices", exercices: ch.exercices.map((e) => e.id) }];
+        const byId = Object.fromEntries(ch.exercices.map((e) => [e.id, e]));
+        for (const p of ch.parties) p.items = p.exercices.map((id) => byId[id]).filter(Boolean);
+        for (const ex of ch.exercices) {
+          ex._tome = tome.id; ex._chap = ch.id; ex.partie = ex.partie || "p1";
+          ex.code = ex.code || "";
+          ex._search = normalize([ex.titre, ex.code, ch.titre, ex.enonce, ex.corrige].join(" "));
+          tome.flat.push(ex);
+        }
+      }
+    }
+  }
+  const allExercises = () => Object.values(state.tomes).flatMap((t) => t.flat);
+  const findChapter = (tome, cid) => state.tomes[tome] && state.tomes[tome].chapitres.find((c) => c.id === cid);
+  const exUrl = (ex) => `#/t/${ex._tome}/${ex._chap}/${ex.id}`;
+  const exTitle = (ex) => ex.titre || `Exercice ${ex.code}`;
+  const LVL = { facile: "Facile", moyen: "Moyen", difficile: "Difficile" };
+  const lvlBadge = (d) => (d ? `<span class="lvl lvl-${d}">${LVL[d]}</span>` : "");
+  const statusIcon = (id) => ({ ok: '<span class="st-ok" title="Réussi">✓</span>', revoir: '<span class="st-revoir" title="À revoir">↻</span>' }[statusOf(id)] || "");
+  const countLevels = (list) => {
+    const c = { facile: 0, moyen: 0, difficile: 0 };
+    list.forEach((e) => { if (c[e.difficulte] !== undefined) c[e.difficulte]++; });
+    return Object.entries(c).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ");
+  };
+  const pct = (list) => (list.length ? Math.round((100 * list.filter((e) => statusOf(e.id) === "ok").length) / list.length) : 0);
+  const crumbs = (...parts) => `<nav class="breadcrumb">${parts.map(([label, href]) =>
+    href ? `<a href="${href}">${esc(label)}</a>` : esc(label)).join("<span>›</span>")}</nav>`;
+
+  function chapterCard(tome, ch) {
+    const n = ch.exercices.length;
+    return `<a class="card card-link" href="#/t/${tome.id}/${ch.id}">
+      <div class="card-top"><span class="tag">${esc(tome.titre)}</span><span class="tag tag-ok">${n} exercice${n > 1 ? "s" : ""}</span></div>
+      <h3>${esc(ch.titre)}</h3>
+      ${ch.description ? `<div class="math-text muted small">${md(ch.description)}</div>` : ""}
+      <div class="progress" title="Réussis"><span style="width:${pct(ch.exercices)}%"></span></div></a>`;
+  }
+  function pendingCard(t) {
+    return `<div class="card soon"><div class="card-top"><span class="tag">${esc(t.titre)}</span><span class="tag tag-soon">Bientôt</span></div>
+      <h3>Bientôt disponible</h3><p class="muted small" style="margin:0">De nouveaux chapitres arrivent prochainement.</p></div>`;
+  }
+
+  /* ---------------- vues ---------------- */
+  function viewHome() {
+    const all = allExercises();
+    const last = all.find((e) => e.id === store.get("last", null));
+    const chapters = state.index.tomes.flatMap((t) => state.tomes[t.id].chapitres.map((c) => [state.tomes[t.id], c]));
+    const pending = state.index.tomes.filter((t) => t.bientot);
+    app.innerHTML = `<section class="hero">
+        <p class="eyebrow">2ᵉ Bac Sciences Mathématiques</p>
+        <h1>Des exercices de maths, avec des corrigés qui expliquent chaque étape.</h1>
+        <p class="lead">Des centaines d'exercices classés par chapitre, par sous-partie et par niveau,
+          avec des résumés de cours, des indices et des corrigés rédigés pas à pas.</p>
+        <div class="hero-actions">
+          <a class="btn" href="${last ? exUrl(last) : "#/chapitres"}">${last ? "Reprendre l'exercice " + esc(last.code) : "Commencer"}</a>
+          <a class="btn btn-ghost" href="#/chapitres">Voir les chapitres</a>
+          <a class="btn btn-ghost" href="#/pdf">📘 Livres PDF</a>
+        </div>
+        <p class="muted small">${all.length} exercice${all.length > 1 ? "s" : ""} corrigé${all.length > 1 ? "s" : ""} disponible${all.length > 1 ? "s" : ""} ·
+          ${all.filter((e) => statusOf(e.id) === "ok").length} réussi(s) par vous</p>
+      </section>
+      <section class="features">
+        <div class="feature"><h3>Résumés de cours</h3><p>L'essentiel de chaque chapitre (définitions, théorèmes, limites usuelles) sur une seule page.</p></div>
+        <div class="feature"><h3>Indices</h3><p>Vous êtes bloqué ? Un indice vous met sur la piste sans donner la solution.</p></div>
+        <div class="feature"><h3>Corrigés détaillés</h3><p>Chaque étape est justifiée, comme on l'attend le jour de l'examen.</p></div>
+      </section>
+      <h2>Chapitres</h2>
+      <div class="grid">${chapters.slice(0, 6).map(([t, c]) => chapterCard(t, c)).join("")}${pending.slice(0, Math.max(0, 6 - chapters.length)).map(pendingCard).join("")}</div>
+      <p style="margin-top:18px"><a href="#/chapitres">Tous les chapitres →</a></p>
+      ${pdfTeaser()}${adSlot("home")}`;
+  }
+
+  function viewChapters() {
+    app.innerHTML = crumbs(["Accueil", "#/"], ["Chapitres"]) + `<h1>Chapitres</h1>` +
+      state.index.tomes.map((t) => {
+        const tome = state.tomes[t.id];
+        return `<h2>${esc(t.titre)}</h2><div class="grid">${tome.chapitres.map((c) => chapterCard(tome, c)).join("")}
+          ${t.bientot ? pendingCard(t) : ""}</div>`;
+      }).join("");
+  }
+
+  function viewChapter(tomeId, chapId) {
+    const tome = state.tomes[tomeId], ch = findChapter(tomeId, chapId);
+    if (!ch) return viewNotFound();
+    const parts = ch.parties.map((p, i) => `<a class="card card-link" href="#/t/${tomeId}/${chapId}/${p.id}">
+        <div class="card-top"><span class="tag">Partie ${i + 1}</span><span class="tag tag-ok">${p.items.length} exercice${p.items.length > 1 ? "s" : ""}</span></div>
+        <h3>${esc(p.titre)}</h3><div class="muted small">${countLevels(p.items) || "&nbsp;"}</div>
+        <div class="progress"><span style="width:${pct(p.items)}%"></span></div></a>`).join("");
+    const cours = ch.cours.map((c) => md(c.contenu)).join("<hr>");
+    app.innerHTML = crumbs(["Chapitres", "#/chapitres"], [tome.titre]) + `
+      <h1>${esc(ch.titre)}</h1>
+      ${ch.description ? `<div class="page-lead math-text">${md(ch.description)}</div>` : ""}
+      <p class="muted small">${ch.exercices.length} exercice${ch.exercices.length > 1 ? "s" : ""} corrigé${ch.exercices.length > 1 ? "s" : ""} dans ce chapitre</p>
+      ${ch.resume_cours ? `<details class="box resume"><summary>📘 Résumé de cours</summary><div class="box-body math-text">${md(ch.resume_cours)}</div></details>` : ""}
+      ${cours ? `<details class="box"><summary>📄 Notes de cours</summary><div class="box-body math-text">${cours}</div></details>` : ""}
+      <h2>Sous-parties</h2><div class="grid">${parts}</div>${adSlot("chapter")}`;
+  }
+
+  const LEVEL_FILTERS = [["tous", "Tous"], ["facile", "Facile"], ["moyen", "Moyen"], ["difficile", "Difficile"], ["revoir", "À revoir"]];
+  function exRow(ex, showWhere) {
+    const where = showWhere ? ` <span class="muted small">— ${esc(findChapter(ex._tome, ex._chap).titre)}</span>` : "";
+    return `<a class="row-ex" href="${exUrl(ex)}"><span class="code">${esc(ex.code)}</span>
+      <span class="row-title">${mdInline(exTitle(ex))}${where}</span>
+      ${lvlBadge(ex.difficulte)}<span class="row-status">${statusIcon(ex.id)}</span></a>`;
+  }
+
+  function viewPart(tomeId, chapId, partId) {
+    const tome = state.tomes[tomeId], ch = findChapter(tomeId, chapId);
+    const part = ch && ch.parties.find((p) => p.id === partId);
+    if (!part) return viewNotFound();
+    const f = state.level;
+    const list = part.items.filter((e) => f === "tous" || (f === "revoir" ? statusOf(e.id) === "revoir" : e.difficulte === f));
+    app.innerHTML = crumbs(["Chapitres", "#/chapitres"], [tome.titre], [ch.titre, `#/t/${tomeId}/${chapId}`]) + `
+      <h1>${esc(part.titre)}</h1>
+      <div class="filters" role="group" aria-label="Filtrer par niveau"><span class="muted small">Niveau :</span>
+        ${LEVEL_FILTERS.map(([k, l]) => `<button class="chip ${f === k ? "on" : ""}" data-level="${k}">${l}</button>`).join("")}</div>
+      <div class="rows">${list.map((e) => exRow(e)).join("") || `<div class="card empty muted">Aucun exercice pour ce filtre.</div>`}</div>`;
+    app.querySelectorAll("[data-level]").forEach((b) => b.addEventListener("click", () => { state.level = b.dataset.level; viewPart(tomeId, chapId, partId); }));
+  }
+
+  function viewExercise(tomeId, chapId, exId) {
+    const tome = state.tomes[tomeId], ch = findChapter(tomeId, chapId);
+    const ex = ch && ch.exercices.find((e) => e.id === exId);
+    if (!ex) return viewNotFound();
+    store.set("last", ex.id);
+    const part = ch.parties.find((p) => p.id === ex.partie) || ch.parties[0];
+    const i = tome.flat.indexOf(ex), prev = tome.flat[i - 1], next = tome.flat[i + 1];
+    const s = statusOf(ex.id);
+
+    const solution = !ex.corrige ? ""
+      : `<details class="box solution" id="solBox" ${state.sol[ex.id] ? "open" : ""}>
+          <summary>✅ Afficher le corrigé</summary>
+          <div class="box-body">
+            <div class="math-text">${md(ex.corrige)}</div>
+            ${ex.remarques.length ? `<div class="remarque"><p class="label">À retenir</p><div class="math-text">${ex.remarques.map(md).join("")}</div></div>` : ""}
+          </div></details>`;
+
+    app.innerHTML = crumbs(["Chapitres", "#/chapitres"], [ch.titre, `#/t/${tomeId}/${chapId}`], [part.titre, `#/t/${tomeId}/${chapId}/${part.id}`]) + `
+      <div class="ex-head"><h1>Exercice ${esc(ex.code)} · ${mdInline(exTitle(ex))}</h1>${lvlBadge(ex.difficulte)}</div>
+      <div class="ex-meta">${esc(tome.titre)} · ${esc(ch.titre)}</div>
+      <div class="card"><p class="label">Énoncé</p><div class="math-text">${md(ex.enonce)}</div></div>
+      ${ex.rappels.length ? `<details class="box rappels"><summary>📌 Rappels de cours (${ex.rappels.length})</summary>
+        <div class="box-body"><ul class="math-text">${ex.rappels.map((r) => `<li>${mdInline(r)}</li>`).join("")}</ul></div></details>` : ""}
+      ${ex.indice ? `<details class="box hint" ${state.hint[ex.id] ? "open" : ""} id="hintBox"><summary>💡 Indice</summary>
+        <div class="box-body math-text">${md(ex.indice)}</div></details>` : ""}
+      ${solution}
+      <div class="actions">
+        <button class="btn btn-quiet ${s === "ok" ? "on-ok" : ""}" data-status="ok">✓ Réussi</button>
+        <button class="btn btn-quiet ${s === "revoir" ? "on-mid" : ""}" data-status="revoir">↻ À revoir</button>
+      </div>
+      <div class="pager">
+        <span>${prev ? `<a href="${exUrl(prev)}">← ${mdInline(exTitle(prev))}</a>` : ""}</span>
+        <span>${next ? `<a href="${exUrl(next)}">${mdInline(exTitle(next))} →</a>` : ""}</span>
+      </div>
+      <div class="kbd-hint">Raccourcis : <kbd>←</kbd> <kbd>→</kbd> exercice précédent / suivant · <kbd>I</kbd> indice · <kbd>C</kbd> corrigé</div>
+      ${adSlot("exercise")}`;
+
+    const solBox = app.querySelector("#solBox"), hintBox = app.querySelector("#hintBox");
+    solBox?.addEventListener("toggle", () => { state.sol[ex.id] = solBox.open; });
+    hintBox?.addEventListener("toggle", () => { state.hint[ex.id] = hintBox.open; });
+    app.querySelectorAll("[data-status]").forEach((b) => b.addEventListener("click", () => {
+      setStatus(ex.id, b.dataset.status);
+      const y = scrollY; viewExercise(tomeId, chapId, exId); scrollTo(0, y);
+    }));
+    state.keys = {
+      prev: prev && (() => (location.hash = exUrl(prev))),
+      next: next && (() => (location.hash = exUrl(next))),
+      sol: solBox && (() => { solBox.open = !solBox.open; }),
+      hint: hintBox && (() => { hintBox.open = !hintBox.open; }),
+    };
+  }
+
+  function viewSearch(q) {
+    const terms = normalize(q).split(/\s+/).filter(Boolean);
+    const hits = terms.length ? allExercises().filter((e) => terms.every((t) => e._search.includes(t))) : [];
+    document.getElementById("searchInput").value = q;
+    app.innerHTML = crumbs(["Accueil", "#/"], ["Recherche"]) + `
+      <h1>Résultats pour « ${esc(q)} »</h1>
+      <p class="muted">${hits.length} exercice(s) trouvé(s)${hits.length > 80 ? " — 80 premiers affichés" : ""}.</p>
+      <div class="rows">${hits.slice(0, 80).map((e) => exRow(e, true)).join("") ||
+        `<div class="card empty muted">Aucun résultat. Essayez un autre mot-clé (ex. « conjuguée », « dérivable », « complexe »).</div>`}</div>`;
+  }
+
+  /* ---------------- boutique PDF, publicité, confidentialité ---------------- */
+  const CFG = window.BIGMATH_CONFIG || { pdf: [], adsense: {} };
+  function adSlot(name) {
+    const a = CFG.adsense || {}, slot = a.slots && a.slots[name];
+    if (!a.client || !slot) return "";
+    return `<div class="ad-slot"><span class="ad-label">Publicité</span><ins class="adsbygoogle" style="display:block"
+      data-ad-client="${esc(a.client)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
+  }
+  function pdfCard(p) {
+    const buy = p.lien
+      ? `<a class="btn" href="${esc(p.lien)}" target="_blank" rel="noopener">Acheter — ${esc(p.prix)}</a>`
+      : `<span class="btn btn-ghost" aria-disabled="true">Bientôt disponible</span>`;
+    return `<div class="card pdf-card"><div class="card-top"><span class="tag">${esc(p.tome || "PDF")}</span>
+        ${p.prix ? `<span class="tag tag-ok">${esc(p.prix)}</span>` : ""}</div>
+      <h3>${esc(p.titre)}</h3><p class="muted small">${esc(p.description || "")}</p>
+      ${p.details ? `<ul class="small">${p.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+      <div class="hero-actions">${buy}</div></div>`;
+  }
+  function pdfTeaser() {
+    if (!(CFG.pdf || []).length) return "";
+    return `<section class="card pdf-teaser"><h2 style="margin-top:0">📘 Les livres PDF</h2>
+      <p class="muted">Tout le contenu d'un tome dans un seul PDF bien structuré (chapitres, sous-parties, exercices),
+      à imprimer ou à lire hors ligne : version énoncés seuls ou version avec corrigés détaillés.</p>
+      <a class="btn" href="#/pdf">Voir les livres PDF</a></section>`;
+  }
+  function viewPdf() {
+    const list = CFG.pdf || [];
+    app.innerHTML = crumbs(["Accueil", "#/"], ["Livres PDF"]) + `<h1>Livres PDF</h1>
+      <p class="page-lead">Le site reste gratuit. Pour travailler hors ligne ou sur papier, chaque tome existe en PDF :
+        sommaire cliquable, chapitres et sous-parties, figures, mise en page soignée.</p>
+      <div class="grid">${list.map(pdfCard).join("") || `<div class="card empty muted">Bientôt disponible.</div>`}</div>
+      <div class="card muted small" style="margin-top:18px">Paiement sécurisé par notre prestataire de paiement : après l'achat,
+        le lien de téléchargement vous est envoyé immédiatement par e-mail.${CFG.contact ? ` Une question ? <a href="mailto:${esc(CFG.contact)}">${esc(CFG.contact)}</a>` : ""}</div>`;
+  }
+  function viewPrivacy() {
+    app.innerHTML = crumbs(["Accueil", "#/"], ["Confidentialité"]) + `<h1>Politique de confidentialité</h1>
+      <div class="card math-text">${md(`
+**Données enregistrées sur votre appareil.** Votre progression (exercices réussis ou à revoir), le dernier exercice consulté et le thème choisi sont enregistrés uniquement dans votre navigateur (stockage local). Ils ne nous sont pas transmis.
+
+**Publicité.** Ce site affiche des annonces fournies par Google AdSense. Google et ses partenaires utilisent des cookies pour diffuser des annonces en fonction de vos visites sur ce site et sur d'autres sites. Vous pouvez désactiver la publicité personnalisée dans les [paramètres des annonces Google](https://adssettings.google.com) et en savoir plus sur [l'utilisation des données par Google](https://policies.google.com/technologies/partner-sites).
+
+**Achats.** Les paiements des livres PDF sont traités par notre prestataire de paiement ; nous ne recevons jamais vos coordonnées bancaires.
+
+**Contenu.** Les exercices, corrigés et documents de ce site sont protégés : toute reproduction ou diffusion, totale ou partielle, est interdite sans autorisation.${CFG.contact ? `
+
+**Contact.** ${CFG.contact}` : ""}`)}</div>`;
+  }
+
+  function viewNotFound() {
+    app.innerHTML = `<div class="card empty"><h2 style="margin-top:0">Page introuvable</h2><p><a href="#/">Retour à l'accueil</a></p></div>`;
+  }
+
+  /* ---------------- routage ---------------- */
+  function route() {
+    state.keys = null;
+    const parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean);
+    if (parts[0] === "t" && parts[3]) {
+      if (/^p\d+$/.test(parts[3])) viewPart(parts[1], parts[2], parts[3]);
+      else viewExercise(parts[1], parts[2], parts[3]);
+    } else if (parts[0] === "t" && parts[2]) viewChapter(parts[1], parts[2]);
+    else if (parts[0] === "t" || parts[0] === "chapitres") viewChapters();
+    else if (parts[0] === "recherche") viewSearch(parts.slice(1).join("/"));
+    else if (parts[0] === "pdf") viewPdf();
+    else if (parts[0] === "confidentialite") viewPrivacy();
+    else viewHome();
+    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active",
+      a.dataset.nav === (parts[0] === "t" ? "chapitres" : parts[0])));
+    app.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    app.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(() => {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* bloqueur de pub */ }
+    });
+  }
+
+  document.getElementById("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = document.getElementById("searchInput").value.trim();
+    if (q) location.hash = "#/recherche/" + encodeURIComponent(q);
+  });
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("bigmath:theme", root.dataset.theme); } catch (e) { /* ignoré */ }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!state.keys || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (e.key === "ArrowLeft" && state.keys.prev) state.keys.prev();
+    else if (e.key === "ArrowRight" && state.keys.next) state.keys.next();
+    else if (k === "c" && state.keys.sol) state.keys.sol();
+    else if (k === "i" && state.keys.hint) state.keys.hint();
+  });
+  window.addEventListener("hashchange", route);
+
+  loadAll().then(route).catch((err) => {
+    app.innerHTML = `<div class="card notice"><h2 style="margin-top:0">Impossible de charger les données</h2>
+      <p>Vérifiez votre connexion puis rechargez la page.</p><p class="muted small">${esc(err.message)}</p></div>`;
+  });
+})();
