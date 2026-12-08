@@ -1,11 +1,22 @@
 {
   "name": "bigmath",
   "compatibility_date": "2026-12-03",
+  "main": "worker.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "workers_dev": true,
   "routes": [
+    {
+      "pattern": "bigmathfr.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.bigmathfr.com",
+      "custom_domain": true
+    },
     {
       "pattern": "bigmath.appsol.app",
       "custom_domain": true
