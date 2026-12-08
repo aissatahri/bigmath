@@ -466,6 +466,24 @@
       </div>`;
   }
 
+  function viewContact() {
+    const mail = CFG.contact || "";
+    const link = mail ? `<a href="mailto:${esc(mail)}">${esc(mail)}</a>` : "";
+    app.innerHTML = crumbs(["Accueil", "/"], ["Contact"]) + `<h1>Contact</h1>
+      <div class="card math-text">
+        <p>Vous pouvez écrire à l'équipe de BigMath FR ${mail ? `par e-mail : <b>${link}</b>` : "par e-mail"}.</p>
+        <h2>Pour quoi nous écrire ?</h2>
+        <ul>
+          <li><b>Signaler une erreur</b> dans un énoncé ou un corrigé : indiquez le numéro de l'exercice (par exemple « Exercice 1.2.3 ») ou l'adresse de la page ;</li>
+          <li><b>Poser une question</b> sur un exercice corrigé du 2ème Bac Sciences Maths ;</li>
+          <li><b>Commander un livre PDF</b> ou suivre une commande : voir la page <a href="/livres-pdf">Livres PDF</a> ;</li>
+          <li><b>Proposer une idée</b> ou un chapitre à ajouter.</li>
+        </ul>
+        <p class="muted small">Les données que vous nous envoyez servent uniquement à vous répondre : voir la
+          <a href="/confidentialite">politique de confidentialité</a> et la page <a href="/a-propos">À propos</a>.</p>
+      </div>`;
+  }
+
   function viewPrivacy() {
     app.innerHTML = crumbs(["Accueil", "/"], ["Confidentialité"]) + `<h1>Politique de confidentialité</h1>
       <div class="card math-text">${md(`
@@ -566,6 +584,10 @@
       crumb.push(["À propos", "/a-propos"]);
       title = `À propos – Exercices corrigés 2 Bac SM | ${BRAND}`;
       desc = "BigMath FR : exercices corrigés de mathématiques gratuits pour le 2ème Bac Sciences Maths (2 Bac SM), conçus par un professeur. Notre démarche et le contact.";
+    } else if (m.name === "contact") {
+      crumb.push(["Contact", "/contact"]);
+      title = `Contact – Exercices corrigés 2 Bac SM | ${BRAND}`;
+      desc = "Contacter BigMath FR : signaler une erreur, poser une question sur un exercice corrigé du 2ème Bac Sciences Maths (2 Bac SM) ou commander un livre PDF.";
     } else if (m.name === "privacy") {
       crumb.push(["Confidentialité", "/confidentialite"]);
       title = `Politique de confidentialité | ${BRAND}`;
@@ -618,7 +640,7 @@
     const parts = path.split("/").filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch (e) { return p; } });
     if (!parts.length) return { name: "home" };
     if (parts.length === 1) {
-      const name = { chapitres: "chapters", "livres-pdf": "pdf", confidentialite: "privacy", "a-propos": "about", recherche: "search" }[parts[0]];
+      const name = { chapitres: "chapters", "livres-pdf": "pdf", confidentialite: "privacy", "a-propos": "about", contact: "contact", recherche: "search" }[parts[0]];
       if (name === "search") return { name, q: new URLSearchParams(search || "").get("q") || "" };
       return { name: name || "notfound" };
     }
@@ -658,6 +680,7 @@
     else if (m.name === "pdf") viewPdf();
     else if (m.name === "privacy") viewPrivacy();
     else if (m.name === "about") viewAbout();
+    else if (m.name === "contact") viewContact();
     else if (m.name === "home") viewHome();
     else viewNotFound();
   }
@@ -683,7 +706,7 @@
     window.BM_SSR.api = {
       load(index, tomes, figsizes) { state.index = index; state.tomes = tomes; state.figsizes = figsizes || {}; prepare(); },
       paths() {
-        const out = ["/", "/chapitres", "/livres-pdf", "/a-propos", "/confidentialite"];
+        const out = ["/", "/chapitres", "/livres-pdf", "/a-propos", "/contact", "/confidentialite"];
         for (const ch of state.chapList) {
           out.push(ch._url, ...ch.parties.map((p) => p._url), ...ch.exercices.map((e) => e._url));
         }
