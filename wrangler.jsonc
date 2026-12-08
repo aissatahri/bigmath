@@ -4,5 +4,15 @@
   "assets": {
     "directory": "."
   },
-  "workers_dev": true
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "bigmath.appsol.app",
+      "custom_domain": true
+    },
+    {
+      "pattern": "appsol.app/ads.txt",
+      "zone_name": "appsol.app"
+    }
+  ]
 }
