@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-6047621499253528">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { const t = localStorage.getItem("bigmath:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="/config.js"></script>
+  <script>
+    (function () {
+      var a = (window.BIGMATH_CONFIG || {}).adsense || {};
+      if (!a.client) return;
+      var s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
+      document.head.appendChild(s);
+    })();
+  </script>
+  <title data-seo>Centre de symétrie et intégrale – Exercice corrigé 2 Bac SM</title>
+  <meta data-seo name="description" content="Exercice 4.5.25 corrigé (moyen), Calcul intégral, 2ème Bac Sciences Maths (2 Bac SM) : Centre de symétrie et intégrale. Énoncés, indices et corrigés rédigés…">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/calcul-integral/exercice-4-5-25">
+  <meta data-seo property="og:type" content="article">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="Centre de symétrie et intégrale – Exercice corrigé 2 Bac SM">
+  <meta data-seo property="og:description" content="Exercice 4.5.25 corrigé (moyen), Calcul intégral, 2ème Bac Sciences Maths (2 Bac SM) : Centre de symétrie et intégrale. Énoncés, indices et corrigés rédigés…">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/calcul-integral/exercice-4-5-25">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="Centre de symétrie et intégrale – Exercice corrigé 2 Bac SM">
+  <meta data-seo name="twitter:description" content="Exercice 4.5.25 corrigé (moyen), Calcul intégral, 2ème Bac Sciences Maths (2 Bac SM) : Centre de symétrie et intégrale. Énoncés, indices et corrigés rédigés…">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Calcul intégral","item":"https://bigmathfr.com/chapitres/calcul-integral"},{"@type":"ListItem","position":4,"name":"Parité, périodicité et symétries","item":"https://bigmathfr.com/chapitres/calcul-integral/parite-periodicite-et-symetries"},{"@type":"ListItem","position":5,"name":"Exercice 4.5.25","item":"https://bigmathfr.com/chapitres/calcul-integral/exercice-4-5-25"}]},{"@type":"LearningResource","name":"Exercice 4.5.25 – Centre de symétrie et intégrale","description":"Exercice 4.5.25 corrigé (moyen), Calcul intégral, 2ème Bac Sciences Maths (2 Bac SM) : Centre de symétrie et intégrale. Énoncés, indices et corrigés rédigés…","url":"https://bigmathfr.com/chapitres/calcul-integral/exercice-4-5-25","inLanguage":"fr","learningResourceType":"Exercice corrigé","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Calcul intégral"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="BigMath FR — accueil"><svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M21.5 6.8c-2.6-1.6-5.6-.4-6.1 3.2l-1.8 12c-.5 3.6-3.5 4.8-6.1 3.2"/><circle cx="23" cy="23" r="2.2"/></svg>Big<span>Math</span> <small>FR</small></a>
+      <nav class="nav">
+        <a href="/chapitres" data-nav="chapitres">Chapitres</a>
+        <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        </form>
+        <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/">Accueil</a><span>›</span><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/calcul-integral">Calcul intégral</a><span>›</span><a href="/chapitres/calcul-integral/parite-periodicite-et-symetries">Parité, périodicité et symétries</a><span>›</span>Exercice 4.5.25</nav>
+      <div class="ex-head"><h1>Exercice 4.5.25 · Centre de symétrie et intégrale</h1><span class="lvl lvl-moyen">Moyen</span></div>
+      <div class="ex-meta">Tome 2 · Calcul intégral · Exercice corrigé 2ème Bac Sciences Maths</div>
+      <div class="card"><h2 class="label">Énoncé</h2><div class="math-text"><p>Soit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> une fonction continue sur <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span> telle que :<br><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mi mathvariant="normal">∃</mi><mo stretchy="false">(</mo><mi>α</mi><mo separator="true">,</mo><mi>β</mi><mo stretchy="false">)</mo><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mtext> </mtext><mo separator="true">;</mo><mtext> </mtext><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>x</mi><mo>∈</mo><mi mathvariant="double-struck">R</mi><mo stretchy="false">)</mo><mspace width="1em"/><mi>f</mi><mrow><mo fence="true">(</mo><mfrac><mi>α</mi><mn>2</mn></mfrac><mo>+</mo><mi>x</mi><mo fence="true">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo fence="true">(</mo><mfrac><mi>α</mi><mn>2</mn></mfrac><mo>−</mo><mi>x</mi><mo fence="true">)</mo></mrow><mo>=</mo><mn>2</mn><mi>β</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\left(\exists(\alpha, \beta) \in \mathbb{R}^2\right) \ ; \ (\forall x \in \mathbb{R}) \quad f\left(\frac{\alpha}{2} + x\right) + f\left(\frac{\alpha}{2} - x\right) = 2\beta.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2141em;vertical-align:-0.35em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord">∃</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">∀</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.836em;vertical-align:-0.686em;"></span><span class="mord mathbb">R</span><span class="mclose">)</span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.836em;vertical-align:-0.686em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mord">.</span></span></span></span></span><br>Montrer que : <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>α</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi><mo>=</mo><mi>α</mi><mi>β</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle\int_0^\alpha f(t)\,dt = \alpha\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.3262em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.44445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4143em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0037em;">α</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span>.</p>
+</div></div>
+      <div class="card sol-teaser"><p class="label">Corrigé détaillé disponible ci-dessous</p><p>Le corrigé résout cet exercice de niveau moyen étape par étape, avec les méthodes du chapitre « Calcul intégral », partie « Parité, périodicité et symétries ». Chaque résultat est justifié comme on l'attend à l'examen du 2ème Bac Sciences Maths.</p></div>
+      
+      
+      <details class="box solution" id="solBox" >
+          <summary>✅ Afficher le corrigé</summary>
+          <div class="box-body">
+            <p class="muted">Chargement du corrigé…</p>
+          </div></details>
+      <div class="actions">
+        <button class="btn btn-quiet " data-status="ok">✓ Réussi</button>
+        <button class="btn btn-quiet " data-status="revoir">↻ À revoir</button>
+      </div>
+      <div class="pager">
+        <span><a href="/chapitres/calcul-integral/exercice-4-5-24">← Une intégrale nulle par symétrie</a></span>
+        <span><a href="/chapitres/calcul-integral/exercice-4-5-26">Fonction périodique et impaire →</a></span>
+      </div>
+      <div class="kbd-hint">Raccourcis : <kbd>←</kbd> <kbd>→</kbd> exercice précédent / suivant · <kbd>I</kbd> indice · <kbd>C</kbd> corrigé</div>
+      </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/a-propos">À propos</a> · <a href="/contact">Contact</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
+  </footer>
+
+  <script src="/protect.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

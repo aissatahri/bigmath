@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-6047621499253528">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { const t = localStorage.getItem("bigmath:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="/config.js"></script>
+  <script>
+    (function () {
+      var a = (window.BIGMATH_CONFIG || {}).adsense || {};
+      if (!a.client) return;
+      var s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
+      document.head.appendChild(s);
+    })();
+  </script>
+  <title data-seo>2.1 Propriétés algébriques… – Exercices 2 Bac SM | BigMath</title>
+  <meta data-seo name="description" content="Fonction exponentielle et exponentielle de base a, partie « Propriétés algébriques et puissances réelles » : 14 exercices corrigés du 2ème Bac Sciences Maths…">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/proprietes-algebriques-et-puissances-reelles">
+  <meta data-seo property="og:type" content="website">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="2.1 Propriétés algébriques… – Exercices 2 Bac SM | BigMath">
+  <meta data-seo property="og:description" content="Fonction exponentielle et exponentielle de base a, partie « Propriétés algébriques et puissances réelles » : 14 exercices corrigés du 2ème Bac Sciences Maths…">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/proprietes-algebriques-et-puissances-reelles">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="2.1 Propriétés algébriques… – Exercices 2 Bac SM | BigMath">
+  <meta data-seo name="twitter:description" content="Fonction exponentielle et exponentielle de base a, partie « Propriétés algébriques et puissances réelles » : 14 exercices corrigés du 2ème Bac Sciences Maths…">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Fonction exponentielle et exponentielle de base a","item":"https://bigmathfr.com/chapitres/fonction-exponentielle-et-exponentielle-de-base-a"},{"@type":"ListItem","position":4,"name":"Propriétés algébriques et puissances réelles","item":"https://bigmathfr.com/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/proprietes-algebriques-et-puissances-reelles"}]},{"@type":"LearningResource","name":"Propriétés algébriques et puissances réelles – Fonction exponentielle et exponentielle de base a","description":"Fonction exponentielle et exponentielle de base a, partie « Propriétés algébriques et puissances réelles » : 14 exercices corrigés du 2ème Bac Sciences Maths…","url":"https://bigmathfr.com/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/proprietes-algebriques-et-puissances-reelles","inLanguage":"fr","learningResourceType":"Série d'exercices corrigés","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Fonction exponentielle et exponentielle de base a"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="BigMath FR — accueil"><svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M21.5 6.8c-2.6-1.6-5.6-.4-6.1 3.2l-1.8 12c-.5 3.6-3.5 4.8-6.1 3.2"/><circle cx="23" cy="23" r="2.2"/></svg>Big<span>Math</span> <small>FR</small></a>
+      <nav class="nav">
+        <a href="/chapitres" data-nav="chapitres">Chapitres</a>
+        <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        </form>
+        <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/">Accueil</a><span>›</span><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a">Fonction exponentielle et exponentielle de base a</a><span>›</span>Propriétés algébriques et puissances réelles</nav>
+      <h1>Propriétés algébriques et puissances réelles</h1>
+      <p class="muted small">14 exercices corrigés · Fonction exponentielle et exponentielle de base a · 2ème Bac Sciences Maths (2 Bac SM)</p>
+      <div class="filters" role="group" aria-label="Filtrer par niveau"><span class="muted small">Niveau :</span>
+        <button class="chip on" data-level="tous">Tous</button><button class="chip " data-level="facile">Facile</button><button class="chip " data-level="moyen">Moyen</button><button class="chip " data-level="difficile">Difficile</button><button class="chip " data-level="revoir">À revoir</button></div>
+      <div class="rows"><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-1"><span class="code">2.1.1</span>
+      <span class="row-title">Écrire sous forme d&#39;une puissance de e</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-2"><span class="code">2.1.2</span>
+      <span class="row-title">Simplifier des expressions avec exp et ln</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-3"><span class="code">2.1.3</span>
+      <span class="row-title">Relation de récurrence vérifiée par αaˣ + βbˣ</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-4"><span class="code">2.1.4</span>
+      <span class="row-title">Inégalité entre a^(x+y) et la moyenne de a^(2x) et a^(2y)</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-5"><span class="code">2.1.5</span>
+      <span class="row-title">Simplifier des expressions avec logarithmes et exponentielles de base a</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-6"><span class="code">2.1.6</span>
+      <span class="row-title">Produit de puissances égal à 1</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-7"><span class="code">2.1.7</span>
+      <span class="row-title">Comparer 2^√5 et 5</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-8"><span class="code">2.1.8</span>
+      <span class="row-title">Simplifier des expressions exponentielles</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-9"><span class="code">2.1.9</span>
+      <span class="row-title">Simplifier des quotients et racines d&#39;exponentielles</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-10"><span class="code">2.1.10</span>
+      <span class="row-title">Identités avec exp et ln</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-11"><span class="code">2.1.11</span>
+      <span class="row-title">Simplifier des puissances à exposants réels</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-12"><span class="code">2.1.12</span>
+      <span class="row-title">Simplifier logₐ(log_b b^(a^b)) et a^(ln(ln a)/ln a)</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-13"><span class="code">2.1.13</span>
+      <span class="row-title">Relation 1/(1+a) + 1/(1+b) + 1/(1+c) + 1/(1+d) = 1</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/exercice-2-1-14"><span class="code">2.1.14</span>
+      <span class="row-title">Comparer 2^√7 et 7</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a></div>
+      <div class="pager">
+        <span><a href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a">← Fonction exponentielle et exponentielle de base a</a></span>
+        <span><a href="/chapitres/fonction-exponentielle-et-exponentielle-de-base-a/bijections-reciproques-et-parite">Bijections réciproques et parité →</a></span>
+      </div></main>
+
+  <footer class="footer">
+    <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/a-propos">À propos</a> · <a href="/contact">Contact</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
+  </footer>
+
+  <script src="/protect.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

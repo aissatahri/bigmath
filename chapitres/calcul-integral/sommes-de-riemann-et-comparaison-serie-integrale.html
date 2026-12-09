@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-6047621499253528">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { const t = localStorage.getItem("bigmath:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="/config.js"></script>
+  <script>
+    (function () {
+      var a = (window.BIGMATH_CONFIG || {}).adsense || {};
+      if (!a.client) return;
+      var s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
+      document.head.appendChild(s);
+    })();
+  </script>
+  <title data-seo>4.13 Sommes de Riemann et… – Exercices 2 Bac SM | BigMath</title>
+  <meta data-seo name="description" content="Calcul intégral, partie « Sommes de Riemann et comparaison série–intégrale » : 18 exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau.">
+  <link data-seo rel="canonical" href="https://bigmathfr.com/chapitres/calcul-integral/sommes-de-riemann-et-comparaison-serie-integrale">
+  <meta data-seo property="og:type" content="website">
+  <meta data-seo property="og:site_name" content="BigMath FR">
+  <meta data-seo property="og:locale" content="fr_FR">
+  <meta data-seo property="og:title" content="4.13 Sommes de Riemann et… – Exercices 2 Bac SM | BigMath">
+  <meta data-seo property="og:description" content="Calcul intégral, partie « Sommes de Riemann et comparaison série–intégrale » : 18 exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau.">
+  <meta data-seo property="og:url" content="https://bigmathfr.com/chapitres/calcul-integral/sommes-de-riemann-et-comparaison-serie-integrale">
+  <meta data-seo property="og:image" content="https://bigmathfr.com/og-image.png">
+  <meta data-seo property="og:image:width" content="1200">
+  <meta data-seo property="og:image:height" content="630">
+  <meta data-seo property="og:image:alt" content="BigMath FR – exercices corrigés 2 Bac SM">
+  <meta data-seo name="twitter:card" content="summary_large_image">
+  <meta data-seo name="twitter:title" content="4.13 Sommes de Riemann et… – Exercices 2 Bac SM | BigMath">
+  <meta data-seo name="twitter:description" content="Calcul intégral, partie « Sommes de Riemann et comparaison série–intégrale » : 18 exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau.">
+  <meta data-seo name="twitter:image" content="https://bigmathfr.com/og-image.png">
+  <script data-seo type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bigmathfr.com/"},{"@type":"ListItem","position":2,"name":"Chapitres","item":"https://bigmathfr.com/chapitres"},{"@type":"ListItem","position":3,"name":"Calcul intégral","item":"https://bigmathfr.com/chapitres/calcul-integral"},{"@type":"ListItem","position":4,"name":"Sommes de Riemann et comparaison série–intégrale","item":"https://bigmathfr.com/chapitres/calcul-integral/sommes-de-riemann-et-comparaison-serie-integrale"}]},{"@type":"LearningResource","name":"Sommes de Riemann et comparaison série–intégrale – Calcul intégral","description":"Calcul intégral, partie « Sommes de Riemann et comparaison série–intégrale » : 18 exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau.","url":"https://bigmathfr.com/chapitres/calcul-integral/sommes-de-riemann-et-comparaison-serie-integrale","inLanguage":"fr","learningResourceType":"Série d'exercices corrigés","educationalLevel":"2ème Bac Sciences Mathématiques","isAccessibleForFree":true,"about":{"@type":"Thing","name":"Calcul intégral"},"provider":{"@type":"Organization","name":"BigMath FR","url":"https://bigmathfr.com/"}}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="BigMath FR — accueil"><svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M21.5 6.8c-2.6-1.6-5.6-.4-6.1 3.2l-1.8 12c-.5 3.6-3.5 4.8-6.1 3.2"/><circle cx="23" cy="23" r="2.2"/></svg>Big<span>Math</span> <small>FR</small></a>
+      <nav class="nav">
+        <a href="/chapitres" data-nav="chapitres">Chapitres</a>
+        <a href="/livres-pdf" data-nav="pdf" class="hide-sm">Livres PDF</a>
+        <form class="search" id="searchForm" role="search" action="/recherche" method="get">
+          <input id="searchInput" name="q" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher">
+        </form>
+        <button class="icon-btn" id="themeBtn" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main" id="app" tabindex="-1" data-prerendered><nav class="breadcrumb"><a href="/">Accueil</a><span>›</span><a href="/chapitres">Chapitres</a><span>›</span><a href="/chapitres/calcul-integral">Calcul intégral</a><span>›</span>Sommes de Riemann et comparaison série–intégrale</nav>
+      <h1>Sommes de Riemann et comparaison série–intégrale</h1>
+      <p class="muted small">18 exercices corrigés · Calcul intégral · 2ème Bac Sciences Maths (2 Bac SM)</p>
+      <div class="filters" role="group" aria-label="Filtrer par niveau"><span class="muted small">Niveau :</span>
+        <button class="chip on" data-level="tous">Tous</button><button class="chip " data-level="facile">Facile</button><button class="chip " data-level="moyen">Moyen</button><button class="chip " data-level="difficile">Difficile</button><button class="chip " data-level="revoir">À revoir</button></div>
+      <div class="rows"><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-1"><span class="code">4.13.1</span>
+      <span class="row-title">∫₁ᵐ ln x dx &lt; Σ ln k et (n!)! &gt; ((n − 1)!)^{n!}</span>
+      <span class="lvl lvl-difficile">Difficile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-2"><span class="code">4.13.2</span>
+      <span class="row-title">uₙ = 1/1³ + 1/2³ + … + 1/n³</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-3"><span class="code">4.13.3</span>
+      <span class="row-title">uₙ = (1/n) Σ ln(k/n) et limite de ⁿ√(n!/nⁿ)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-4"><span class="code">4.13.4</span>
+      <span class="row-title">Sₙ = Σ 1/(k ln k) : comparaison avec ln(ln n)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-5"><span class="code">4.13.5</span>
+      <span class="row-title">Somme de Riemann de f(x) = 1/(1 + eˣ)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-6"><span class="code">4.13.6</span>
+      <span class="row-title">uₙ = −t n^{1/t} + Σ k^{(1−t)/t}</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-7"><span class="code">4.13.7</span>
+      <span class="row-title">Sommes de Riemann : huit limites</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-8"><span class="code">4.13.8</span>
+      <span class="row-title">Limite de ((2n)!/(n! nⁿ))^(1/n)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-9"><span class="code">4.13.9</span>
+      <span class="row-title">Somme de Riemann et nombre dérivé</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-10"><span class="code">4.13.10</span>
+      <span class="row-title">Une suite encadrée par des intégrales</span>
+      <span class="lvl lvl-difficile">Difficile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-11"><span class="code">4.13.11</span>
+      <span class="row-title">Comparaison série–intégrale (1)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-12"><span class="code">4.13.12</span>
+      <span class="row-title">Comparaison série–intégrale (2)</span>
+      <span class="lvl lvl-facile">Facile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-13"><span class="code">4.13.13</span>
+      <span class="row-title">Comparaison série–intégrale (3)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-14"><span class="code">4.13.14</span>
+      <span class="row-title">Comparaison série–intégrale (4)</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-15"><span class="code">4.13.15</span>
+      <span class="row-title">Un produit et une somme de Riemann</span>
+      <span class="lvl lvl-difficile">Difficile</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-16"><span class="code">4.13.16</span>
+      <span class="row-title">Intégrale et somme de Riemann</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-17"><span class="code">4.13.17</span>
+      <span class="row-title">Limite d&#39;une racine n-ième</span>
+      <span class="lvl lvl-moyen">Moyen</span><span class="row-status"></span></a><a class="row-ex" href="/chapitres/calcul-integral/exercice-4-13-18"><span class="code">4.13.18</span>
+      <span class="row-title">Une somme de Riemann</span>
+      <span class="lvl lvl-difficile">Difficile</span><span class="row-status"></span></a></div>
+      <div class="pager">
+        <span><a href="/chapitres/calcul-integral/formules-de-taylor-et-approximations">← Formules de Taylor et approximations</a></span>
+        <span><a href="/chapitres/calcul-integral/integrales-remarquables-wallis-gauss-poisson">Intégrales remarquables (Wallis, Gauss, Poisson…) →</a></span>
+      </div></main>
+
+  <footer class="footer">
+    <div class="container">© 2026 BigMath FR · Exercices corrigés de mathématiques · 2ᵉ Bac Sciences Math ·
+      <a href="/livres-pdf">Livres PDF</a> · <a href="/a-propos">À propos</a> · <a href="/contact">Contact</a> · <a href="/confidentialite">Confidentialité</a> · Reproduction interdite<br>
+      <span lang="ar" dir="rtl">تمارين مصححة - الثانية باكالوريا علوم رياضية</span></div>
+  </footer>
+
+  <script src="/protect.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
