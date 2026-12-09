@@ -6,7 +6,7 @@ window.BIGMATH_CONFIG = {
   /* Paiement manuel des livres PDF.
      Tant que « whatsapp » et « email » sont vides, les boutons affichent « Bientôt disponible ». */
   paiement: {
-    whatsapp: "212673026064",          // format international
+    whatsapp: "212639948246",          // format international
     email: "aissatahri81@gmail.com",   // adresse qui reçoit les commandes
     delai: "sous 24 heures", // délai d'envoi annoncé
     moyens: [
