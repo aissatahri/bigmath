@@ -209,7 +209,7 @@
     const tome = state.tomes[tomeId], ch = findChapter(tomeId, chapId);
     if (!ch) return viewNotFound();
     const parts = ch.parties.map((p, i) => `<a class="card card-link" href="${p._url}">
-        <div class="card-top"><span class="tag">Partie ${i + 1}</span><span class="tag tag-ok">${p.items.length} exercice${p.items.length > 1 ? "s" : ""}</span></div>
+        <div class="card-top"><span class="tag">Sous-partie ${i + 1}</span><span class="tag tag-ok">${p.items.length} exercice${p.items.length > 1 ? "s" : ""}</span></div>
         <h3>${esc(p.titre)}</h3><div class="muted small">${countLevels(p.items) || "&nbsp;"}</div>
         <div class="progress"><span style="width:${pct(p.items)}%"></span></div></a>`).join("");
     const cours = ch.cours.map((c) => md(c.contenu)).join("<hr>");
@@ -227,7 +227,7 @@
       ${adSlot("chapter")}`;
   }
 
-  /* Maillage interne : chapitre précédent / suivant et chapitres du même tome. */
+  /* Maillage interne : chapitre précédent / suivant et chapitres de la même partie. */
   function chapterLinks(ch) {
     const L = state.chapList, i = L.indexOf(ch), prev = L[i - 1], next = L[i + 1];
     const related = L.filter((c) => c !== ch && c._tome === ch._tome && c !== prev && c !== next).slice(0, 4);
@@ -277,7 +277,7 @@
     const n = qs.size;
     const what = n > 1 ? `répond aux ${n} questions de cet exercice` : "résout cet exercice";
     const lvl = NIVEAU[ex.difficulte] ? ` ${NIVEAU[ex.difficulte]}` : "";
-    const sub = part && ch.parties.length > 1 ? `, partie « ${esc(part.titre)} »` : "";
+    const sub = part && ch.parties.length > 1 ? `, sous-partie « ${esc(part.titre)} »` : "";
     return `Le corrigé ${what}${lvl} étape par étape, avec les méthodes du chapitre « ${esc(ch.titre)} »${sub}. ` +
       `Chaque résultat est justifié comme on l'attend à l'examen du 2ème Bac Sciences Maths.`;
   }
@@ -375,14 +375,14 @@
   function pdfTeaser() {
     if (!(CFG.pdf || []).length) return "";
     return `<section class="card pdf-teaser"><h2 style="margin-top:0">📘 Les livres PDF</h2>
-      <p class="muted">Tout le contenu d'un tome dans un seul PDF bien structuré (chapitres, sous-parties, exercices),
+      <p class="muted">Tout le contenu d'une partie dans un seul PDF bien structuré (chapitres, sous-parties, exercices),
       à imprimer ou à lire hors ligne : version énoncés seuls ou version avec corrigés détaillés.</p>
       <a class="btn" href="/livres-pdf">Voir les livres PDF</a></section>`;
   }
   function viewPdf() {
     const list = CFG.pdf || [];
     app.innerHTML = crumbs(["Accueil", "/"], ["Livres PDF"]) + `<h1>Livres PDF</h1>
-      <p class="page-lead">Le site reste gratuit. Pour travailler hors ligne ou sur papier, chaque tome existe en PDF :
+      <p class="page-lead">Le site reste gratuit. Pour travailler hors ligne ou sur papier, chaque partie existe en PDF :
         sommaire cliquable, chapitres et sous-parties, figures, mise en page soignée.</p>
       <div class="grid">${list.map(pdfCard).join("") || `<div class="card empty muted">Bientôt disponible.</div>`}</div>
       <div id="order"></div>
@@ -580,7 +580,7 @@
     } else if (m.name === "pdf") {
       crumb.push(["Livres PDF", "/livres-pdf"]);
       title = fitTitle("Livres PDF", "Exercices corrigés 2 Bac SM", "Exercices 2 Bac SM");
-      desc = "Les livres PDF BigMath : tous les exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM) d'un tome, avec sommaire cliquable, figures et corrigés détaillés.";
+      desc = "Les livres PDF BigMath : tous les exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM) d'une partie, avec sommaire cliquable, figures et corrigés détaillés.";
     } else if (m.name === "about") {
       crumb.push(["À propos", "/a-propos"]);
       title = `À propos – Exercices corrigés 2 Bac SM | ${BRAND}`;
