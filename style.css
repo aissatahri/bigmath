@@ -47,6 +47,11 @@ h3 { font-size: 1.08rem; }
 .header-inner { display: flex; align-items: center; gap: 18px; height: 60px; }
 .logo { font-weight: 800; font-size: 1.3rem; color: var(--text); letter-spacing: -.02em; white-space: nowrap; }
 .logo:hover { text-decoration: none; }
+.logo { display: inline-flex; align-items: center; }
+.logo-icon { width: 32px; height: 32px; margin-right: 9px; flex: none; }
+.logo-icon rect { fill: var(--accent); }
+.logo-icon path { fill: none; stroke: var(--accent-ink); stroke-width: 2.8; stroke-linecap: round; }
+.logo-icon circle { fill: #ffd23f; }
 .logo span { color: var(--accent); }
 .logo small {
   font-size: .62rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border);
