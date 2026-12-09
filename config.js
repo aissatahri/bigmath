@@ -41,6 +41,20 @@ window.BIGMATH_CONFIG = {
       description: "Le tome 1 complet : chaque exercice suivi de son corrigé rédigé pas à pas, avec les figures.",
       details: ["9 chapitres, 889 exercices corrigés", "Résumés de cours, indices et figures", "Sommaire cliquable, 760 pages"],
     },
+    {
+      tome: "Tome 2",
+      titre: "Tome 2 — Énoncés",
+      prix: "49 DH",
+      description: "Logarithme, exponentielle, calcul intégral et équations différentielles : tous les exercices du tome 2, classés par objectif, sans les solutions.",
+      details: ["6 chapitres, 791 exercices", "Problèmes de synthèse type examen", "Résumés de cours et indices", "Sommaire cliquable, 237 pages"],
+    },
+    {
+      tome: "Tome 2",
+      titre: "Tome 2 — Énoncés et corrigés détaillés",
+      prix: "99 DH",
+      description: "Le tome 2 complet : chaque exercice suivi de son corrigé rédigé pas à pas, avec les figures.",
+      details: ["6 chapitres, 791 exercices corrigés", "Problèmes de synthèse type examen", "Résumés de cours, indices et figures", "Sommaire cliquable, 923 pages"],
+    },
   ],
 
   /* Google AdSense : identifiant éditeur (ca-pub-XXXXXXXXXXXXXXXX) et identifiants des blocs d'annonces.

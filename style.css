@@ -150,7 +150,13 @@ details.box > .box-body { padding: 0 20px 18px; }
 details.resume { background: var(--accent-soft); border-color: var(--accent-border); }
 details.hint { background: var(--hint); border-color: var(--hint-border); }
 details.solution { border-left: 4px solid var(--easy); }
-details.rappels { border-left: 4px solid var(--mid); }
+/* Filigrane du corrigé : posé par-dessus (figures comprises), sans gêner la lecture, les clics ni la sélection. */
+details.solution > .box-body { position: relative; }
+details.solution > .box-body::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='170'%3E%3Ctext x='140' y='90' text-anchor='middle' transform='rotate(-24 140 85)' font-family='Segoe UI,Arial,sans-serif' font-size='17' font-weight='700' fill='rgb(90,100,140)' fill-opacity='0.13'%3Ebigmathfr.com%3C/text%3E%3C/svg%3E") repeat;
+}
+:root[data-theme="dark"] details.solution > .box-body::after { filter: invert(1); }details.rappels { border-left: 4px solid var(--mid); }
 
 /* ---------- liste d'exercices ---------- */
 .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 18px; }
