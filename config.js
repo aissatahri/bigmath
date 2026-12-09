@@ -18,8 +18,8 @@ window.BIGMATH_CONFIG = {
       },
       {
         nom: "CashPlus / Wafacash",
-        details: "Bénéficiaire : TAHRI AISSA\nTéléphone : 06 73 02 60 64",
-        copier: "0673026064",
+        details: "Bénéficiaire : TAHRI AISSA\nTéléphone : 06 39 94 82 46",
+        copier: "0639948246",
         copier_label: "le numéro",
       },
     ],
