@@ -20,6 +20,14 @@
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
       document.head.appendChild(s);
     })();
+    (function () {
+      var t = ((window.BIGMATH_CONFIG || {}).statistiques || {}).cloudflare;
+      if (!t) return;
+      var s = document.createElement("script");
+      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: t, spa: true }));
+      document.head.appendChild(s);
+    })();
   </script>
   <title data-seo>Étude de f(x) = e^(2x)/(eˣ −… – Exercice corrigé 2 Bac SM</title>
   <meta data-seo name="description" content="Exercice 3.1.8 corrigé (moyen), Logarithme et exponentielle : problèmes de synthèse, 2ème Bac Sciences Maths (2 Bac SM) : Étude de f(x) = e^(2x)/(eˣ − 1)…">

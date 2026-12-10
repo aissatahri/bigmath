@@ -20,6 +20,14 @@
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
       document.head.appendChild(s);
     })();
+    (function () {
+      var t = ((window.BIGMATH_CONFIG || {}).statistiques || {}).cloudflare;
+      if (!t) return;
+      var s = document.createElement("script");
+      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: t, spa: true }));
+      document.head.appendChild(s);
+    })();
   </script>
   <title data-seo>Dérivée de √(x³/(x − 2)) – Exercice corrigé 2 Bac SM</title>
   <meta data-seo name="description" content="Exercice 6.1.6 corrigé (facile), La dérivation, 2ème Bac Sciences Maths (2 Bac SM) : Dérivée de √(x³/(x − 2)). Énoncés, indices et corrigés rédigés pas à pas.">

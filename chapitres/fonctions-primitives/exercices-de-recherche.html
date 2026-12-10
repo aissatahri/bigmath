@@ -20,6 +20,14 @@
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(a.client);
       document.head.appendChild(s);
     })();
+    (function () {
+      var t = ((window.BIGMATH_CONFIG || {}).statistiques || {}).cloudflare;
+      if (!t) return;
+      var s = document.createElement("script");
+      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: t, spa: true }));
+      document.head.appendChild(s);
+    })();
   </script>
   <title data-seo>8.4 Exercices de recherche – Exercices 2 Bac SM | BigMath</title>
   <meta data-seo name="description" content="Fonctions primitives, partie « Exercices de recherche » : 7 exercices corrigés du 2ème Bac Sciences Maths (2 Bac SM), classés par niveau. Énoncés, indices et…">

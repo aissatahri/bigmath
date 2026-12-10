@@ -57,6 +57,12 @@ window.BIGMATH_CONFIG = {
     },
   ],
 
+  /* Compteur de visiteurs privé (Cloudflare Web Analytics, sans cookie).
+     Coller ici le « token » donné par Cloudflare ; laisser vide pour désactiver. */
+  statistiques: {
+    cloudflare: "",
+  },
+
   /* Google AdSense : identifiant éditeur (ca-pub-XXXXXXXXXXXXXXXX) et identifiants des blocs d'annonces.
      Laisser vide pour ne pas afficher de publicité. */
   adsense: {

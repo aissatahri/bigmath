@@ -488,7 +488,9 @@
     app.innerHTML = crumbs(["Accueil", "/"], ["Confidentialité"]) + `<h1>Politique de confidentialité</h1>
       <div class="card math-text">${md(`
 **Données enregistrées sur votre appareil.** Votre progression (exercices réussis ou à revoir), le dernier exercice consulté et le thème choisi sont enregistrés uniquement dans votre navigateur (stockage local). Ils ne nous sont pas transmis.
-
+${(CFG.statistiques || {}).cloudflare ? `
+**Mesure d'audience.** Pour compter les visites, ce site utilise Cloudflare Web Analytics, un outil sans cookie qui ne vous identifie pas et ne suit pas votre navigation sur d'autres sites. Seules des statistiques globales sont conservées (nombre de visites, pages consultées, pays, type d'appareil).
+` : ""}
 **Publicité.** Ce site affiche des annonces fournies par Google AdSense. Google et ses partenaires utilisent des cookies pour diffuser des annonces en fonction de vos visites sur ce site et sur d'autres sites. Vous pouvez désactiver la publicité personnalisée dans les [paramètres des annonces Google](https://adssettings.google.com) et en savoir plus sur [l'utilisation des données par Google](https://policies.google.com/technologies/partner-sites).
 
 **Achats.** Pour une commande de livre PDF, vous nous communiquez votre nom, votre e-mail et la preuve de paiement. Ces informations servent uniquement à vérifier le paiement, à vous envoyer le PDF et à le personnaliser à votre nom. Elles ne sont ni revendues ni transmises à des tiers.
