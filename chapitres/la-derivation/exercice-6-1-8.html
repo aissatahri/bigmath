@@ -24,7 +24,7 @@
       var t = ((window.BIGMATH_CONFIG || {}).statistiques || {}).cloudflare;
       if (!t) return;
       var s = document.createElement("script");
-      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.defer = true; s.src = "/vendor/cfa.js"; // beacon Cloudflare hébergé sur le site (le domaine d'origine est souvent bloqué)
       s.setAttribute("data-cf-beacon", JSON.stringify({ token: t, spa: true }));
       document.head.appendChild(s);
     })();
