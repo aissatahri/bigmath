@@ -384,6 +384,9 @@
     app.innerHTML = crumbs(["Accueil", "/"], ["Livres PDF"]) + `<h1>Livres PDF</h1>
       <p class="page-lead">Le site reste gratuit. Pour travailler hors ligne ou sur papier, chaque partie existe en PDF :
         sommaire cliquable, chapitres et sous-parties, figures, mise en page soignée.</p>
+      <div class="card price-note" style="margin:14px 0"><b>Les exercices sont gratuits sur le site.</b> Les PDF sont payants :
+        <b>49 DH</b> (énoncés) ou <b>99 DH</b> (énoncés et corrigés) au Maroc,
+        <b>5 €</b> ou <b>10 €</b> par PayPal depuis l'étranger.</div>
       <div class="grid">${list.map(pdfCard).join("") || `<div class="card empty muted">Bientôt disponible.</div>`}</div>
       <div id="order"></div>
       <div class="card muted small" style="margin-top:18px"><b>Comment ça marche ?</b> 1. Choisissez un livre et cliquez sur « Commander ».
