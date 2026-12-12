@@ -12,24 +12,35 @@ window.BIGMATH_CONFIG = {
     moyens: [
       {
         nom: "Virement bancaire",
+        zone: "maroc",
         details: "Titulaire : TAHRI AISSA\nRIB : 157 570 2111180350290005 25",
         copier: "157570211118035029000525", // RIB copié par le bouton « Copier »
         copier_label: "le RIB",
       },
       {
         nom: "CashPlus / Wafacash",
+        zone: "maroc",
         details: "Bénéficiaire : TAHRI AISSA\nTéléphone : 06 39 94 82 46",
         copier: "0639948246",
         copier_label: "le numéro",
       },
       {
-        nom: "PayPal (paiement depuis l'étranger)",
+        nom: "PayPal",
+        zone: "etranger",
         devise: "eur", // montant affiché : champ « eur » de chaque livre
         details: "Compte PayPal : aissatahri81@gmail.com",
         lien: "https://paypal.me/azmicro/{eur}EUR",
         lien_label: "Payer avec PayPal",
         copier: "aissatahri81@gmail.com",
         copier_label: "l'adresse PayPal",
+      },
+      {
+        nom: "Western Union",
+        zone: "etranger",
+        devise: "eur",
+        details: "Bénéficiaire : TAHRI AISSA\nPays : Maroc\nFrais d'envoi à votre charge.\nEnvoyez-nous ensuite le code MTCN (10 chiffres).",
+        copier: "TAHRI AISSA",
+        copier_label: "le nom du bénéficiaire",
       },
     ],
   },

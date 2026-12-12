@@ -386,7 +386,7 @@
         sommaire cliquable, chapitres et sous-parties, figures, mise en page soignée.</p>
       <div class="card price-note" style="margin:14px 0"><b>Les exercices sont gratuits sur le site.</b> Les PDF sont payants :
         <b>49 DH</b> (énoncés) ou <b>99 DH</b> (énoncés et corrigés) au Maroc,
-        <b>5 €</b> ou <b>10 €</b> par PayPal depuis l'étranger.</div>
+        <b>5 €</b> ou <b>10 €</b> depuis l'étranger (PayPal ou Western Union).</div>
       <div class="grid">${list.map(pdfCard).join("") || `<div class="card empty muted">Bientôt disponible.</div>`}</div>
       <div id="order"></div>
       <div class="card muted small" style="margin-top:18px"><b>Comment ça marche ?</b> 1. Choisissez un livre et cliquez sur « Commander ».
@@ -402,10 +402,17 @@
   function showOrder(p) {
     const box = document.getElementById("order"), ref = orderRef();
     /* Moyen en euros (PayPal) : montant p.eur affiché et pré-rempli dans le lien ({eur}). */
-    const moyens = (PAY.moyens || []).filter((m) => m.devise !== "eur" || p.eur).map((m, i) => `<div class="pay-method"><h4>${esc(m.nom)}</h4>
+    /* Moyens regroupés par zone (champ « zone » : maroc / etranger). */
+    const carte = (m) => `<div class="pay-method"><h4>${esc(m.nom)}</h4>
       <pre>${esc((m.devise === "eur" ? `Montant : ${p.eur} €\n` : "") + m.details)}</pre>
       ${m.lien ? `<a class="btn small" href="${esc(m.lien.replace("{eur}", p.eur || ""))}" target="_blank" rel="noopener">${esc(m.lien_label || "Payer")}</a>` : ""}
-      ${m.copier ? `<button class="btn btn-quiet small" data-copy="${PAY.moyens.indexOf(m)}">Copier ${esc(m.copier_label || "")}</button>` : ""}</div>`).join("");
+      ${m.copier ? `<button class="btn btn-quiet small" data-copy="${PAY.moyens.indexOf(m)}">Copier ${esc(m.copier_label || "")}</button>` : ""}</div>`;
+    const dispo = (PAY.moyens || []).filter((m) => m.devise !== "eur" || p.eur);
+    const zones = [["maroc", `Depuis le Maroc — ${p.prix}`], ["etranger", `Depuis l'étranger — ${p.eur} €`]];
+    const moyens = zones.map(([z, titre]) => {
+      const l = dispo.filter((m) => (m.zone || "maroc") === z);
+      return l.length ? `<h4 class="pay-zone">${esc(titre)}</h4><div class="pay-grid">${l.map(carte).join("")}</div>` : "";
+    }).join("");
     box.innerHTML = `<section class="card order-card">
       <h2 style="margin-top:0">Votre commande</h2>
       <p><b>${esc(p.titre)}</b> — <b>${esc(p.prix)}</b><br>Référence de commande : <span class="order-ref">${ref}</span>
@@ -414,10 +421,11 @@
         <label>Nom et prénom<input id="oName" type="text" autocomplete="name" placeholder="Ex. Salma Bennani"></label>
         <label>E-mail (pour recevoir le PDF)<input id="oMail" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
       </div>
-      <h3>1. Payez ${esc(p.prix)}${p.eur ? ` (ou ${p.eur} € par PayPal)` : ""} avec l'un de ces moyens</h3>
-      <div class="pay-grid">${moyens}</div>
-      <h3>2. Envoyez la preuve de paiement</h3>
-      <p class="muted small">Le message est déjà rédigé : il suffit de joindre la photo du reçu.</p>
+      <h3>1. Payez avec l'un de ces moyens</h3>
+      ${moyens}
+      <h3>2. Une fois le paiement fait, envoyez la preuve</h3>
+      <p class="muted small">Le message est déjà rédigé : joignez la photo du reçu (ou le code MTCN pour Western Union).
+        Une question avant de payer ? Écrivez-nous aussi sur WhatsApp.</p>
       <div class="hero-actions">
         ${PAY.whatsapp ? `<a class="btn" id="oWa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>` : ""}
         ${PAY.email ? `<a class="btn btn-ghost" id="oEmail">Envoyer par e-mail</a>` : ""}

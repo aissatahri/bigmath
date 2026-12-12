@@ -232,6 +232,7 @@ kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 
 .order-form label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; font-weight: 600; }
 .order-form input { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: var(--surface); color: inherit; }
 .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.pay-zone { margin: 14px 0 8px; font-size: 1rem; color: var(--muted, #666); }
 .pay-method { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
 .pay-method h4 { margin: 0 0 6px; }
 .pay-method pre { margin: 0 0 8px; white-space: pre-wrap; font: .92rem/1.5 ui-monospace, Consolas, monospace; }
