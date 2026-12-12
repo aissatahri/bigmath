@@ -367,7 +367,7 @@
       ? `<button class="btn" data-order="${i}">Commander — ${esc(p.prix)}</button>`
       : `<span class="btn btn-ghost" aria-disabled="true">Bientôt disponible</span>`;
     return `<div class="card pdf-card"><div class="card-top"><span class="tag">${esc(p.tome || "PDF")}</span>
-        ${p.prix ? `<span class="tag tag-ok">${esc(p.prix)}</span>` : ""}</div>
+        ${p.prix ? `<span class="tag tag-ok">${esc(p.prix)}${p.eur ? ` · ${p.eur} €` : ""}</span>` : ""}</div>
       <h3>${esc(p.titre)}</h3><p class="muted small">${esc(p.description || "")}</p>
       ${p.details ? `<ul class="small">${p.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
       <div class="hero-actions">${buy}</div></div>`;
@@ -398,8 +398,11 @@
   }
   function showOrder(p) {
     const box = document.getElementById("order"), ref = orderRef();
-    const moyens = (PAY.moyens || []).map((m, i) => `<div class="pay-method"><h4>${esc(m.nom)}</h4>
-      <pre>${esc(m.details)}</pre>${m.copier ? `<button class="btn btn-quiet small" data-copy="${i}">Copier ${esc(m.copier_label || "")}</button>` : ""}</div>`).join("");
+    /* Moyen en euros (PayPal) : montant p.eur affiché et pré-rempli dans le lien ({eur}). */
+    const moyens = (PAY.moyens || []).filter((m) => m.devise !== "eur" || p.eur).map((m, i) => `<div class="pay-method"><h4>${esc(m.nom)}</h4>
+      <pre>${esc((m.devise === "eur" ? `Montant : ${p.eur} €\n` : "") + m.details)}</pre>
+      ${m.lien ? `<a class="btn small" href="${esc(m.lien.replace("{eur}", p.eur || ""))}" target="_blank" rel="noopener">${esc(m.lien_label || "Payer")}</a>` : ""}
+      ${m.copier ? `<button class="btn btn-quiet small" data-copy="${PAY.moyens.indexOf(m)}">Copier ${esc(m.copier_label || "")}</button>` : ""}</div>`).join("");
     box.innerHTML = `<section class="card order-card">
       <h2 style="margin-top:0">Votre commande</h2>
       <p><b>${esc(p.titre)}</b> — <b>${esc(p.prix)}</b><br>Référence de commande : <span class="order-ref">${ref}</span>
@@ -408,7 +411,7 @@
         <label>Nom et prénom<input id="oName" type="text" autocomplete="name" placeholder="Ex. Salma Bennani"></label>
         <label>E-mail (pour recevoir le PDF)<input id="oMail" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
       </div>
-      <h3>1. Payez ${esc(p.prix)} avec l'un de ces moyens</h3>
+      <h3>1. Payez ${esc(p.prix)}${p.eur ? ` (ou ${p.eur} € par PayPal)` : ""} avec l'un de ces moyens</h3>
       <div class="pay-grid">${moyens}</div>
       <h3>2. Envoyez la preuve de paiement</h3>
       <p class="muted small">Le message est déjà rédigé : il suffit de joindre la photo du reçu.</p>
@@ -418,7 +421,7 @@
       </div>
       <p class="order-err small" id="oErr" hidden>Indiquez votre nom et un e-mail valide.</p>
     </section>`;
-    const msg = () => `Bonjour, je souhaite acheter « ${p.titre} » (${p.prix}).\nRéférence : ${ref}\n` +
+    const msg = () => `Bonjour, je souhaite acheter « ${p.titre} » (${p.prix}${p.eur ? ` / ${p.eur} €` : ""}).\nRéférence : ${ref}\n` +
       `Nom : ${document.getElementById("oName").value.trim()}\nE-mail : ${document.getElementById("oMail").value.trim()}\n` +
       `Je joins la preuve de paiement.`;
     const valid = () => {

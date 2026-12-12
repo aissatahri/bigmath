@@ -22,6 +22,15 @@ window.BIGMATH_CONFIG = {
         copier: "0639948246",
         copier_label: "le numéro",
       },
+      {
+        nom: "PayPal (paiement depuis l'étranger)",
+        devise: "eur", // montant affiché : champ « eur » de chaque livre
+        details: "Compte PayPal : aissatahri81@gmail.com",
+        lien: "https://paypal.me/azmicro/{eur}EUR",
+        lien_label: "Payer avec PayPal",
+        copier: "aissatahri81@gmail.com",
+        copier_label: "l'adresse PayPal",
+      },
     ],
   },
 
@@ -31,6 +40,7 @@ window.BIGMATH_CONFIG = {
       tome: "Partie 1",
       titre: "Partie 1 — Énoncés",
       prix: "49 DH",
+      eur: 5, // prix PayPal en euros
       description: "Tous les exercices de la partie 1, classés par chapitre et par sous-partie, sans les solutions.",
       details: ["9 chapitres, 889 exercices", "Résumés de cours et indices", "Sommaire cliquable, 250 pages"],
     },
@@ -38,6 +48,7 @@ window.BIGMATH_CONFIG = {
       tome: "Partie 1",
       titre: "Partie 1 — Énoncés et corrigés détaillés",
       prix: "99 DH",
+      eur: 10,
       description: "La partie 1 complète : chaque exercice suivi de son corrigé rédigé pas à pas, avec les figures.",
       details: ["9 chapitres, 889 exercices corrigés", "Résumés de cours, indices et figures", "Sommaire cliquable, 760 pages"],
     },
@@ -45,6 +56,7 @@ window.BIGMATH_CONFIG = {
       tome: "Partie 2",
       titre: "Partie 2 — Énoncés",
       prix: "49 DH",
+      eur: 5, // prix PayPal en euros
       description: "Logarithme, exponentielle, calcul intégral et équations différentielles : tous les exercices de la partie 2, classés par objectif, sans les solutions.",
       details: ["6 chapitres, 791 exercices", "Problèmes de synthèse type examen", "Résumés de cours et indices", "Sommaire cliquable, 237 pages"],
     },
@@ -52,6 +64,7 @@ window.BIGMATH_CONFIG = {
       tome: "Partie 2",
       titre: "Partie 2 — Énoncés et corrigés détaillés",
       prix: "99 DH",
+      eur: 10,
       description: "La partie 2 complète : chaque exercice suivi de son corrigé rédigé pas à pas, avec les figures.",
       details: ["6 chapitres, 791 exercices corrigés", "Problèmes de synthèse type examen", "Résumés de cours, indices et figures", "Sommaire cliquable, 923 pages"],
     },
